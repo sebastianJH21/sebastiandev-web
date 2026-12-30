@@ -34,14 +34,26 @@ a la FASE 1.
 - [x] F1.12 Verificación de paridad visual en 390 y 1280 px — coincidencia exacta salvo
   diferencias explicadas por animaciones CSS en curso (ver `specs/migracion.md`).
 
-**FASE 1 cerrada.** Verificación: `astro check` (0 errores), `npm run build` (sin avisos),
-`semgrep --config=auto` (0 hallazgos), medición de paridad en Chrome DevTools (ver
-`specs/migracion.md`, F1.12). Pendiente: confirmación del usuario para fusionar en `develop` y
-para pasar a la FASE 2 (detenido aquí según instrucción).
+**FASE 1 cerrada y fusionada en `develop`** (autorizado por el usuario, commit `b3160db`).
 
 ## FASE 2 — Datos y contenido (`modulo/contenido`)
 
-- [ ] No iniciada.
+- [x] F2.1 Archivos de datos (`src/data/services.ts`, `process.ts`, `projects.ts`, `site.ts`);
+  `Services.astro`, `Process.astro`, `Projects.astro`, `Contact.astro`, `Footer.astro` y
+  `contact-form.js` leen de ahí — `astro check` (0 errores), `npm run build`, conteos de nodos en
+  `dist/index.html` y en navegador (Chrome DevTools) iguales a FASE 1.
+- [~] F2.2 Correo real y enlaces a redes — **pendiente del usuario** (ver abajo). Mientras tanto:
+  marcador `TU_CORREO@DOMINIO.COM` centralizado en `src/data/site.ts`; `social: []` (footer no
+  muestra nada, igual que `template-ux`).
+- [~] F2.3 Proyectos: enlaces y capturas — **pendiente de autorización del usuario** (ver abajo).
+  Mientras tanto: `enlace: null` en los 3 proyectos de `src/data/projects.ts`, CTA apunta a
+  `#contacto` igual que antes.
+- [x] F2.4 Estado vacío por sección (`Services`, `Process`, `Projects` con clase `.muted`
+  existente si el arreglo de datos está vacío).
+
+**FASE 2 en pausa, detenida según instrucción.** No se fusiona en `develop` todavía: falta que el
+usuario entregue correo/redes/proyectos autorizados (o confirme seguir solo con marcadores) y
+pruebe el módulo.
 
 ## FASE 3 — Mejoras del diseño (`modulo/mejoras-diseno`)
 
@@ -70,7 +82,11 @@ para pasar a la FASE 2 (detenido aquí según instrucción).
 
 ## Pendientes del usuario
 
-(ninguno por ahora)
+- FASE 2 (F2.2/F2.3): correo de contacto real, enlaces a redes (LinkedIn/GitHub/otras, si aplica)
+  y qué proyectos de los 3 mostrados (PsicoCMS, Dashboard de visitas, ColmedStatus) están
+  autorizados para publicarse con enlace y/o captura. Preguntado por Telegram el 2026-12-30.
+- Confirmación para fusionar `modulo/contenido` en `develop` una vez resuelto lo anterior (o se
+  confirme seguir con marcadores).
 
 ## Decisiones por falta de especificación (registro)
 

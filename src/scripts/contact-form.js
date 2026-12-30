@@ -1,6 +1,8 @@
 // Formulario estático (FASE 1): prepara un mensaje en el cliente de correo del visitante.
 // El envío real contra la API llega en la FASE 5; no tocar aquí sin esa indicación.
-const CONTACT_EMAIL = "TU_CORREO@DOMINIO.COM";
+import { site } from "../data/site.ts";
+
+const CONTACT_EMAIL = site.contactEmail;
 
 const contactForm = document.getElementById('contactForm');
 const formStatus = document.getElementById('formStatus');
