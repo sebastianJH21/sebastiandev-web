@@ -13,7 +13,10 @@ Estado real de cada tarea. `[x]` solo cuando está implementada **y** verificada
 - [x] F0.6 Scripts `dev`, `build`, `preview`, `check`.
 - [x] F0.7 `docs/integraciones/api.md`.
 - [x] F0.8 `plan-implementacion.md` y `project-map.md`.
-- [ ] F0.9 Primer commit (pendiente de verificación final de build/check antes de commitear).
+- [x] F0.9 Primer commit (`261ce55`, rama `modulo/base`, pusheada a `origin`).
+
+**FASE 0 cerrada.** Pendiente: confirmación del usuario para fusionar en `develop` y para pasar
+a la FASE 1.
 
 ## FASE 1 — Migración con paridad visual (`modulo/migracion`)
 
