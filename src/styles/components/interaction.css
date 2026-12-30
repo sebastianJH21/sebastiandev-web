@@ -1,0 +1,11 @@
+.cursor-dot, .cursor-ring { position: fixed; top: 0; left: 0; z-index: 2000; pointer-events: none; border-radius: 50%; opacity: 0; transform: translate(-50%, -50%); }
+.cursor-dot { width: .5rem; height: .5rem; background: white; }
+.cursor-ring { width: 3.5rem; height: 3.5rem; border: .1rem solid rgba(211,190,255,.62); transition: width .2s, height .2s, background .2s, border-color .2s; }
+body.cursor-ready .cursor-dot, body.cursor-ready .cursor-ring { opacity: 1; }
+body.cursor-hover .cursor-ring { width: 5.8rem; height: 5.8rem; background: rgba(189,160,255,.08); border-color: rgba(211,190,255,.9); }
+.spotlight { position: fixed; z-index: -1; inset: 0; pointer-events: none; background: radial-gradient(42rem circle at var(--pointer-x) var(--pointer-y), rgba(148,112,208,.055), transparent 66%); }
+.magnetic { will-change: transform; }
+
+@media (max-width: 700px) {
+  .cursor-dot, .cursor-ring, .spotlight { display: none; }
+}

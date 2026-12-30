@@ -1,0 +1,46 @@
+---
+import "../styles/global.css";
+import "../styles/components/interaction.css";
+
+interface Props {
+	title: string;
+	description: string;
+}
+
+const { title, description } = Astro.props;
+---
+
+<html lang="es">
+	<head>
+		<meta charset="utf-8" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="icon" href="/favicon.ico" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<meta name="theme-color" content="#0b0a10" />
+		<meta name="description" content={description} />
+		<meta name="generator" content={Astro.generator} />
+		<title>{title}</title>
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap"
+			rel="stylesheet"
+		/>
+	</head>
+	<body>
+		<div class="top-progress" aria-hidden="true"><span id="progressBar"></span></div>
+		<div class="spotlight" aria-hidden="true"></div>
+		<div class="cursor-dot" aria-hidden="true"></div>
+		<div class="cursor-ring" aria-hidden="true"></div>
+		<slot />
+		<script>
+			import "../scripts/header-scroll.js";
+			import "../scripts/reveal.js";
+			import "../scripts/menu.js";
+			import "../scripts/cursor.js";
+			import "../scripts/smooth-scroll.js";
+			import "../scripts/contact-form.js";
+			import "../scripts/footer-year.js";
+		</script>
+	</body>
+</html>

@@ -1,0 +1,16 @@
+.services { background: linear-gradient(180deg, transparent, rgba(189,160,255,.025), transparent); }
+.service-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.4rem; }
+.service-card { position: relative; min-height: 25rem; padding: 3rem; border: .1rem solid var(--line); border-radius: 1.7rem; background: linear-gradient(145deg, rgba(255,255,255,.035), rgba(255,255,255,.009)); overflow: hidden; transition: border-color .35s, transform .35s, background .35s; }
+.service-card::after { content: ""; position: absolute; width: 18rem; height: 18rem; right: -7.5rem; bottom: -9rem; border-radius: 50%; background: rgba(151,112,220,.13); filter: blur(4rem); transition: opacity .35s, transform .5s; opacity: .4; }
+.service-card:hover { border-color: rgba(189,160,255,.42); transform: translateY(-.5rem); background: linear-gradient(145deg, rgba(189,160,255,.075), rgba(255,255,255,.012)); }
+.service-card:hover::after { opacity: 1; transform: scale(1.4); }
+.service-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 4.2rem; }
+.service-icon { display: grid; place-items: center; width: 4.3rem; height: 4.3rem; border: .1rem solid rgba(189,160,255,.25); border-radius: 1.2rem; color: var(--purple); background: rgba(189,160,255,.06); }
+.service-number { color: #70687c; font: 1rem var(--mono); }
+.service-card h3 { margin: 0 0 1.2rem; font-size: 2.1rem; font-weight: 600; letter-spacing: -.05em; }
+.service-card p { max-width: 43rem; margin: 0; color: var(--muted); font-size: 1.2rem; line-height: 1.8; }
+
+@media (max-width: 700px) {
+  .service-grid { grid-template-columns: 1fr; }
+  .service-card { min-height: 22rem; }
+}

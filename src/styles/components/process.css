@@ -1,0 +1,17 @@
+.process { border-top: .1rem solid var(--line); }
+.process-grid { display: grid; grid-template-columns: repeat(4, 1fr); border-top: .1rem solid var(--line); border-bottom: .1rem solid var(--line); }
+.process-step { min-height: 22rem; padding: 2.5rem 2.3rem 3rem 0; border-right: .1rem solid var(--line); }
+.process-step:not(:first-child) { padding-left: 2.3rem; }
+.process-step:last-child { border-right: 0; }
+.process-step .num { color: var(--purple); font: 1rem var(--mono); }
+.process-step h3 { margin: 4rem 0 1.2rem; font-size: 1.7rem; letter-spacing: -.04em; }
+.process-step p { max-width: 22rem; margin: 0; color: var(--muted); font-size: 1.1rem; line-height: 1.85; }
+
+@media (max-width: 700px) {
+  .process-grid { grid-template-columns: 1fr 1fr; }
+  .process-step { min-height: 19rem; padding: 2rem 1.5rem 2.5rem 0; border-bottom: .1rem solid var(--line); }
+  .process-step:nth-child(2) { border-right: 0; padding-left: 1.5rem; }
+  .process-step:nth-child(3) { border-bottom: 0; }
+  .process-step:nth-child(4) { border-right: 0; border-bottom: 0; padding-left: 1.5rem; }
+  .process-step h3 { margin-top: 2.8rem; }
+}
