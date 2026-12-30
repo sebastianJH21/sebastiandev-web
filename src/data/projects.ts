@@ -8,6 +8,12 @@ export interface Proyecto {
 	enlace: string | null;
 }
 
+/**
+ * AgenderCMS: producto propio, sin enlace porque aún no está publicado (se añade cuando lo esté).
+ * Dashboard de visitas y ColmedStatus: proyectos de la empresa donde trabaja el usuario; no se
+ * pueden publicar con enlace. Cuando el usuario entregue material, solo será imagen, nunca enlace.
+ */
+
 export const proyectosHeading = {
 	eyebrow: "03 — Trabajo seleccionado",
 	titulo: "Ideas convertidas",
@@ -20,7 +26,7 @@ export const proyectos: Proyecto[] = [
 	{
 		indice: "01 — 03",
 		kicker: "Producto digital · CMS",
-		titulo: "PsicoCMS",
+		titulo: "AgenderCMS",
 		descripcion:
 			"Una plataforma para profesionales de psicología que reúne presencia web, gestión de contenidos, agenda de citas y administración de pacientes en un solo lugar.",
 		tags: ["PHP", "CMS", "Gestión de citas", "Producto propio"],

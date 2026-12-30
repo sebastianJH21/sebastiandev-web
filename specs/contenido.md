@@ -46,18 +46,21 @@ pendiente del usuario.
 
 ## F2.3 — Proyectos: enlaces y capturas solo con autorización
 
-**Intención:** no publicar enlaces externos ni capturas de los 3 proyectos (PsicoCMS, Dashboard
-de visitas, ColmedStatus) sin que el usuario autorice cuáles y entregue el material.
+**Intención:** no publicar enlaces externos ni capturas de los 3 proyectos sin que el usuario
+autorice cuáles y entregue el material.
 **Alcance real:** `template-ux` ya mostraba estos 3 proyectos con su descripción pero sin enlaces
 externos reales (el CTA apuntaba a `#contacto`); no se inventa ningún dato nuevo. Se modela el
 campo `enlace: string | null` en `src/data/projects.ts`, hoy `null` en los tres, con
 `proyecto.enlace ?? "#contacto"` en el componente — mismo comportamiento visible que antes.
-**Regla de negocio pendiente:** qué proyectos están autorizados para publicarse, con qué enlaces y
-si hay capturas, se pregunta al usuario (mismo mensaje de F2.2).
+**Regla de negocio pendiente → resuelta (Telegram, 2026-12-30, msg 456):** el proyecto llamado
+"PsicoCMS" en `template-ux` se renombra a **AgenderCMS** (nombre real del producto propio; sigue
+sin enlace porque aún no está publicado). "Dashboard de visitas" y "ColmedStatus" son proyectos de
+la empresa donde trabaja el usuario y no se pueden publicar con enlace; cuando el usuario entregue
+material para ellos, será solo imagen, nunca enlace.
 **Criterio de aceptación:** ningún enlace externo ni imagen de proyecto se agrega sin autorización
-explícita.
-**Verificación:** lectura de `src/data/projects.ts` (los 3 campos `enlace` en `null`); captura de
-pendiente en `project-map.md`.
+explícita; el nombre AgenderCMS queda reflejado en el dato y en el HTML generado.
+**Verificación:** lectura de `src/data/projects.ts` (título "AgenderCMS", los 3 campos `enlace` en
+`null`); `grep AgenderCMS dist/index.html`.
 
 ## F2.4 — Estado vacío por sección
 
