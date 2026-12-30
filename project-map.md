@@ -20,7 +20,24 @@ a la FASE 1.
 
 ## FASE 1 — Migración con paridad visual (`modulo/migracion`)
 
-- [ ] F1.1 … F1.12 — no iniciada. Espera confirmación del usuario tras FASE 0.
+- [x] F1.1 Layout base (`BaseLayout.astro`) — lectura cruzada con `template-ux`, `astro check`.
+- [x] F1.2 Componente cabecera/navegación (`Header.astro`).
+- [x] F1.3 Componente Hero (`Hero.astro`).
+- [x] F1.4 Componente Sobre mí (`About.astro`).
+- [x] F1.5 Componente Servicios (`Services.astro`).
+- [x] F1.6 Componente Proyectos (`Projects.astro`).
+- [x] F1.7 Componente Proceso (`Process.astro`).
+- [x] F1.8 Componente Contacto (`Contact.astro`, formulario con `mailto:`).
+- [x] F1.9 Componente pie (`Footer.astro`).
+- [x] F1.10 `tokens.css` + `global.css` + CSS por componente (`src/styles/components/*.css`).
+- [x] F1.11 Scripts nativos en `src/scripts/` (6 módulos, importados desde `BaseLayout.astro`).
+- [x] F1.12 Verificación de paridad visual en 390 y 1280 px — coincidencia exacta salvo
+  diferencias explicadas por animaciones CSS en curso (ver `specs/migracion.md`).
+
+**FASE 1 cerrada.** Verificación: `astro check` (0 errores), `npm run build` (sin avisos),
+`semgrep --config=auto` (0 hallazgos), medición de paridad en Chrome DevTools (ver
+`specs/migracion.md`, F1.12). Pendiente: confirmación del usuario para fusionar en `develop` y
+para pasar a la FASE 2 (detenido aquí según instrucción).
 
 ## FASE 2 — Datos y contenido (`modulo/contenido`)
 
