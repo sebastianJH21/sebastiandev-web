@@ -34,14 +34,26 @@ a la FASE 1.
 - [x] F1.12 Verificación de paridad visual en 390 y 1280 px — coincidencia exacta salvo
   diferencias explicadas por animaciones CSS en curso (ver `specs/migracion.md`).
 
-**FASE 1 cerrada.** Verificación: `astro check` (0 errores), `npm run build` (sin avisos),
-`semgrep --config=auto` (0 hallazgos), medición de paridad en Chrome DevTools (ver
-`specs/migracion.md`, F1.12). Pendiente: confirmación del usuario para fusionar en `develop` y
-para pasar a la FASE 2 (detenido aquí según instrucción).
+**FASE 1 cerrada y fusionada en `develop`** (autorizado por el usuario, commit `b3160db`).
 
 ## FASE 2 — Datos y contenido (`modulo/contenido`)
 
-- [ ] No iniciada.
+- [x] F2.1 Archivos de datos (`src/data/services.ts`, `process.ts`, `projects.ts`, `site.ts`);
+  `Services.astro`, `Process.astro`, `Projects.astro`, `Contact.astro`, `Footer.astro` y
+  `contact-form.js` leen de ahí — `astro check` (0 errores), `npm run build`, conteos de nodos en
+  `dist/index.html` y en navegador (Chrome DevTools) iguales a FASE 1.
+- [~] F2.2 Correo real y enlaces a redes — **pendiente del usuario** (ver "Pendientes del
+  usuario"). Marcador `TU_CORREO@DOMINIO.COM` centralizado en `src/data/site.ts`; `social: []`
+  (footer no muestra nada, igual que `template-ux`).
+- [~] F2.3 Proyectos: enlaces y capturas — **resuelto para los 3 proyectos actuales** (confirmado
+  por el usuario 2026-12-30): "PsicoCMS" renombrado a **AgenderCMS** (producto propio, sin enlace
+  por no estar publicado aún); "Dashboard de visitas" y "ColmedStatus" son proyectos de la empresa
+  donde trabaja el usuario y nunca llevan enlace — cuando entregue material, solo será imagen.
+  `enlace: null` en los 3, CTA apunta a `#contacto` igual que antes.
+- [x] F2.4 Estado vacío por sección (`Services`, `Process`, `Projects` con clase `.muted`
+  existente si el arreglo de datos está vacío).
+
+**FASE 2 cerrada y fusionada en `develop`** (autorizado por el usuario 2026-12-30).
 
 ## FASE 3 — Mejoras del diseño (`modulo/mejoras-diseno`)
 
@@ -70,7 +82,15 @@ para pasar a la FASE 2 (detenido aquí según instrucción).
 
 ## Pendientes del usuario
 
-(ninguno por ahora)
+- Correo de contacto real (reemplaza el marcador `TU_CORREO@DOMINIO.COM` en `src/data/site.ts`).
+- Redes sociales a mostrar (LinkedIn/GitHub/otras), si el usuario quiere incluirlas.
+- Enlace de AgenderCMS cuando el proyecto esté publicado (`src/data/projects.ts`).
+- Imágenes de los proyectos de empresa (Dashboard de visitas, ColmedStatus) — nunca enlace, solo
+  imagen cuando el usuario la entregue.
+
+**Regla de despliegue (confirmada 2026-12-30):** no se despliega a producción (FASE 6) mientras
+el correo de contacto siga siendo el marcador `TU_CORREO@DOMINIO.COM`. Si se llega a ese punto sin
+el correo real, avisar al usuario antes de continuar.
 
 ## Decisiones por falta de especificación (registro)
 

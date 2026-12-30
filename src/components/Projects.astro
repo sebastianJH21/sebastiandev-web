@@ -1,38 +1,38 @@
 ---
 import "../styles/components/projects.css";
+import { proyectos, proyectosHeading } from "../data/projects";
+
+const visuales = [
+	`<div class="mock-window"><div class="mock-bar"><i></i><i></i><i></i></div><div class="cms-ui"><div class="cms-side"><div class="cms-logo"></div><div class="cms-line active"></div><div class="cms-line"></div><div class="cms-line"></div><div class="cms-line"></div><div class="cms-line"></div></div><div class="cms-main"><div class="cms-title"></div><div class="cms-sub"></div><div class="cms-tiles"><div class="cms-tile"></div><div class="cms-tile"></div></div><div class="cms-chart"></div></div></div></div>`,
+	`<div class="visits-screen"><div class="visits-head"><b></b><span></span></div><div class="visits-kpis"><div><i></i><strong></strong></div><div><i></i><strong></strong></div><div><i></i><strong></strong></div></div><div class="visits-table"><div></div><div></div><div></div><div></div><div></div></div></div>`,
+	`<div class="simulator-screen"><div class="sim-top"><span>COLMEDSTATUS / SIMULATOR</span><span>v3.9</span></div><div class="sim-title">Status overview</div><span class="sim-status">● SYSTEM OPERATIONAL</span><div class="sim-chart"><svg viewBox="0 0 300 100" preserveAspectRatio="none"><path d="M0 76 C25 70 35 28 58 49 S90 73 112 44 S148 22 170 47 S207 57 225 26 S263 51 300 10" fill="none" stroke="#c3a9ff" stroke-width="2"/><path d="M0 76 C25 70 35 28 58 49 S90 73 112 44 S148 22 170 47 S207 57 225 26 S263 51 300 10 L300 100 L0 100Z" fill="url(#fade)" opacity=".28"/><defs><linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#bda0ff"/><stop offset="1" stop-color="#bda0ff" stop-opacity="0"/></linearGradient></defs></svg></div><div class="sim-bottom"><div></div><div></div></div></div>`,
+];
 ---
 
 <section class="section" id="proyectos">
 	<div class="container">
 		<div class="section-heading reveal">
-			<div><span class="eyebrow">03 — Trabajo seleccionado</span><h2>Ideas convertidas<br>en <span class="accent">producto.</span></h2></div>
-			<p>Una selección de proyectos y soluciones en los que he trabajado, desde productos propios hasta herramientas web para operación.</p>
+			<div><span class="eyebrow">{proyectosHeading.eyebrow}</span><h2>{proyectosHeading.titulo}<br>en <span class="accent">{proyectosHeading.accent}</span></h2></div>
+			<p>{proyectosHeading.texto}</p>
 		</div>
-		<div class="project-list">
-			<article class="project-card reveal" data-tilt>
-				<div class="project-visual">
-					<div class="mock-window">
-						<div class="mock-bar"><i></i><i></i><i></i></div>
-						<div class="cms-ui"><div class="cms-side"><div class="cms-logo"></div><div class="cms-line active"></div><div class="cms-line"></div><div class="cms-line"></div><div class="cms-line"></div><div class="cms-line"></div></div><div class="cms-main"><div class="cms-title"></div><div class="cms-sub"></div><div class="cms-tiles"><div class="cms-tile"></div><div class="cms-tile"></div></div><div class="cms-chart"></div></div></div>
-					</div>
-				</div>
-				<div class="project-info"><div class="project-kicker"><span></span> Producto digital · CMS</div><h3>PsicoCMS</h3><p>Una plataforma para profesionales de psicología que reúne presencia web, gestión de contenidos, agenda de citas y administración de pacientes en un solo lugar.</p><div class="project-tags"><span>PHP</span><span>CMS</span><span>Gestión de citas</span><span>Producto propio</span></div><a class="project-open" href="#contacto">Hablemos de un proyecto similar <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M7 17 17 7M7 7h10v10"/></svg></a></div>
-				<span class="project-index">01 — 03</span>
-			</article>
-			<article class="project-card reveal" data-tilt>
-				<div class="project-visual">
-					<div class="visits-screen"><div class="visits-head"><b></b><span></span></div><div class="visits-kpis"><div><i></i><strong></strong></div><div><i></i><strong></strong></div><div><i></i><strong></strong></div></div><div class="visits-table"><div></div><div></div><div></div><div></div><div></div></div></div>
-				</div>
-				<div class="project-info"><div class="project-kicker"><span></span> Interfaz · Dashboard</div><h3>Dashboard de visitas</h3><p>Rediseño de la experiencia de un panel de seguimiento, con una interfaz más clara, jerarquía visual consistente y una presentación de datos enfocada en facilitar el trabajo diario.</p><div class="project-tags"><span>UI / UX</span><span>Dashboard</span><span>Rediseño</span><span>Web</span></div><a class="project-open" href="#contacto">Hablemos de un proyecto similar <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M7 17 17 7M7 7h10v10"/></svg></a></div>
-				<span class="project-index">02 — 03</span>
-			</article>
-			<article class="project-card reveal" data-tilt>
-				<div class="project-visual">
-					<div class="simulator-screen"><div class="sim-top"><span>COLMEDSTATUS / SIMULATOR</span><span>v3.9</span></div><div class="sim-title">Status overview</div><span class="sim-status">● SYSTEM OPERATIONAL</span><div class="sim-chart"><svg viewBox="0 0 300 100" preserveAspectRatio="none"><path d="M0 76 C25 70 35 28 58 49 S90 73 112 44 S148 22 170 47 S207 57 225 26 S263 51 300 10" fill="none" stroke="#c3a9ff" stroke-width="2"/><path d="M0 76 C25 70 35 28 58 49 S90 73 112 44 S148 22 170 47 S207 57 225 26 S263 51 300 10 L300 100 L0 100Z" fill="url(#fade)" opacity=".28"/><defs><linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#bda0ff"/><stop offset="1" stop-color="#bda0ff" stop-opacity="0"/></linearGradient></defs></svg></div><div class="sim-bottom"><div></div><div></div></div></div>
-				</div>
-				<div class="project-info"><div class="project-kicker"><span></span> Aplicación web · Simulación</div><h3>ColmedStatus</h3><p>Simulador web con interfaz React, compilación con Vite y un servicio Node.js que expone la API para consultar información y alimentar la experiencia.</p><div class="project-tags"><span>React</span><span>Vite</span><span>Node.js</span><span>API</span></div><a class="project-open" href="#contacto">Hablemos de un proyecto similar <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M7 17 17 7M7 7h10v10"/></svg></a></div>
-				<span class="project-index">03 — 03</span>
-			</article>
-		</div>
+		{proyectos.length > 0 ? (
+			<div class="project-list">
+				{proyectos.map((proyecto, i) => (
+					<article class="project-card reveal" data-tilt>
+						<div class="project-visual" set:html={visuales[i] ?? visuales[visuales.length - 1]} />
+						<div class="project-info">
+							<div class="project-kicker"><span></span> {proyecto.kicker}</div>
+							<h3>{proyecto.titulo}</h3>
+							<p>{proyecto.descripcion}</p>
+							<div class="project-tags">{proyecto.tags.map((tag) => <span>{tag}</span>)}</div>
+							<a class="project-open" href={proyecto.enlace ?? "#contacto"}>Hablemos de un proyecto similar <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+						</div>
+						<span class="project-index">{proyecto.indice}</span>
+					</article>
+				))}
+			</div>
+		) : (
+			<p class="muted">Pronto mostraré proyectos aquí.</p>
+		)}
 	</div>
 </section>

@@ -1,5 +1,6 @@
 ---
 import "../styles/components/contact.css";
+import { site } from "../data/site";
 ---
 
 <section class="section contact" id="contacto">
@@ -9,7 +10,7 @@ import "../styles/components/contact.css";
 				<span class="eyebrow">05 — Contacto</span>
 				<h2>¿Tienes una idea <span class="accent">en mente?</span></h2>
 				<p>Cuéntame qué quieres construir, qué proceso te gustaría mejorar o qué reto enfrenta tu negocio. Podemos empezar con una conversación.</p>
-				<a class="contact-email" href="mailto:TU_CORREO@DOMINIO.COM">TU_CORREO@DOMINIO.COM <span>↗</span></a>
+				<a class="contact-email" href={`mailto:${site.contactEmail}`}>{site.contactEmail} <span>↗</span></a>
 			</div>
 			<form class="contact-form" id="contactForm">
 				<div class="field"><label for="name">Tu nombre</label><input id="name" name="name" type="text" placeholder="¿Cómo te llamas?" autocomplete="name" required /></div>

@@ -1,0 +1,53 @@
+export interface Proyecto {
+	indice: string;
+	kicker: string;
+	titulo: string;
+	descripcion: string;
+	tags: string[];
+	/** Enlace real al proyecto; null mientras no haya autorización para publicarlo (FASE 2, F2.3). */
+	enlace: string | null;
+}
+
+/**
+ * AgenderCMS: producto propio, sin enlace porque aún no está publicado (se añade cuando lo esté).
+ * Dashboard de visitas y ColmedStatus: proyectos de la empresa donde trabaja el usuario; no se
+ * pueden publicar con enlace. Cuando el usuario entregue material, solo será imagen, nunca enlace.
+ */
+
+export const proyectosHeading = {
+	eyebrow: "03 — Trabajo seleccionado",
+	titulo: "Ideas convertidas",
+	accent: "en producto.",
+	texto:
+		"Una selección de proyectos y soluciones en los que he trabajado, desde productos propios hasta herramientas web para operación.",
+};
+
+export const proyectos: Proyecto[] = [
+	{
+		indice: "01 — 03",
+		kicker: "Producto digital · CMS",
+		titulo: "AgenderCMS",
+		descripcion:
+			"Una plataforma para profesionales de psicología que reúne presencia web, gestión de contenidos, agenda de citas y administración de pacientes en un solo lugar.",
+		tags: ["PHP", "CMS", "Gestión de citas", "Producto propio"],
+		enlace: null,
+	},
+	{
+		indice: "02 — 03",
+		kicker: "Interfaz · Dashboard",
+		titulo: "Dashboard de visitas",
+		descripcion:
+			"Rediseño de la experiencia de un panel de seguimiento, con una interfaz más clara, jerarquía visual consistente y una presentación de datos enfocada en facilitar el trabajo diario.",
+		tags: ["UI / UX", "Dashboard", "Rediseño", "Web"],
+		enlace: null,
+	},
+	{
+		indice: "03 — 03",
+		kicker: "Aplicación web · Simulación",
+		titulo: "ColmedStatus",
+		descripcion:
+			"Simulador web con interfaz React, compilación con Vite y un servicio Node.js que expone la API para consultar información y alimentar la experiencia.",
+		tags: ["React", "Vite", "Node.js", "API"],
+		enlace: null,
+	},
+];

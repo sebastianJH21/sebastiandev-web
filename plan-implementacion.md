@@ -96,6 +96,10 @@ y esté desplegado en `api-sebastian-dev` (otro repositorio).
 
 ## FASE 6 — Despliegue en Hostinger (`modulo/despliegue`)
 
+**Regla de bloqueo (confirmada 2026-12-30):** no se despliega a producción mientras el correo de
+contacto siga siendo el marcador `TU_CORREO@DOMINIO.COM` (`src/data/site.ts`). Si se llega a esta
+fase sin el correo real, avisar al usuario antes de continuar.
+
 - F6.1 Despliegue de prueba ("hola mundo").
 - F6.2 `.htaccess`, cabeceras de seguridad/caché, redirecciones.
 - F6.3 `DEPLOY.md`.
