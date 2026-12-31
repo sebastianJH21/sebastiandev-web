@@ -34,3 +34,48 @@ detectado durante la FASE 1); empieza a registrar desde aquí en adelante.
 > Sigue con la FASE 3 (módulo mejoras-diseno), rama modulo/mejoras-diseno desde develop. Primero
 > lista el estado medido actual de cada uno de los 8 puntos y dime qué cambio altera la apariencia
 > antes de aplicarlo. Sigue tu ciclo SDD. Al terminar detente. Reporte final por punto.
+
+## 2026-12-31 — Telegram (msg 462)
+
+> Decisiones FASE 3:
+> 1. Error del formulario: coral suave y apagado (que combine con la paleta oscura), con ícono de
+>    alerta y prefijo "Error:"; no rojo puro. Verifica contraste AA.
+> 2. Ruido: acepto el grano estático más ligero.
+> 3. Contraste y botón de menú: aplica ambos (aclarar los 2 grises, botón de menú a 44px).
+> 4. Sección activa: mismo subrayado del hover pero fijo, más aria-current="true" en el enlace.
+> 5. Hero: corrige solo la métrica del desborde, sin recortar el Hero ni tocar el anillo.
+>
+> Implementa la FASE 3 completa y al terminar mide a 360, 390, 768 y 1280 px (sin desbordes) y
+> dime qué cambió visualmente para que yo lo revise. Detente antes de fusionar. Reporte final por
+> punto.
+
+## 2026-12-31 — Telegram (msg 465)
+
+> Antes de seguir con la FASE 4: levanta el sitio en local (npm run dev, host accesible para el
+> túnel) y expónlo por el túnel de ngrok como hacemos con AgenderCMS. Dime la URL pública para
+> probar FASE 3. No avances a SEO ni fusiones hasta que yo confirme. Si el túnel ya está
+> configurado para otro proyecto, no lo toques: usa el mismo método sin interrumpir la sesión de
+> AgenderCMS. Si Astro bloquea el host del túnel (allowedHosts), ajusta solo la configuración de
+> desarrollo. Reporte corto.
+
+## 2026-12-31 — Telegram (msg 468)
+
+> Ajuste dentro de la FASE 3 (misma rama modulo/mejoras-diseno, antes de fusionar): reemplaza el
+> fondo de puntos estático por un campo de partículas tipo espacio dibujado en un canvas fijo
+> detrás del contenido (pointer-events: none, sin afectar layout).
+> - 3 capas de profundidad (tamaño, velocidad y opacidad distintos), deriva lenta continua y
+>   parpadeo suave en algunas. Colores de la paleta (lavanda, menta, blanco) con baja opacidad; el
+>   contraste del texto no debe empeorar (verifícalo).
+> - Parallax leve con el puntero solo con puntero fino.
+> - Cantidad de partículas proporcional al área de la ventana (menos en móvil), devicePixelRatio
+>   limitado a 2, requestAnimationFrame, pausa con document.hidden, inicio tras la carga
+>   (requestIdleCallback o similar) para no afectar LCP/INP.
+> - prefers-reduced-motion: dibujo estático, sin animación.
+> - JS nativo en src/scripts/, sin librerías, sin innerHTML. Si el canvas no carga, el fondo sigue
+>   siendo el degradado base.
+> - Mide: Lighthouse móvil antes y después (rendimiento, CLS, TBT), 0px de desborde en
+>   360/390/768/1280 y uso de CPU razonable. Si el rendimiento baja de forma notable, reduce
+>   partículas.
+>
+> Dime qué cambió visualmente. Levanta el local por el túnel para probar. No fusiones hasta que
+> yo confirme. Reporte final por punto.

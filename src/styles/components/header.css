@@ -11,9 +11,11 @@
 .nav-links a:not(.nav-cta)::after { content: ""; position: absolute; left: 0; bottom: -.7rem; width: 0; height: .1rem; background: var(--purple); transition: width .3s ease; }
 .nav-links a:hover { color: white; }
 .nav-links a:hover::after { width: 100%; }
+.nav-links a.active { color: white; }
+.nav-links a.active::after { width: 100%; }
 .nav-cta { padding: 1.1rem 1.7rem; border: .1rem solid rgba(189,160,255,.42); border-radius: 9.9rem; color: var(--lavender) !important; transition: background .25s, color .25s, transform .25s; }
 .nav-cta:hover { background: var(--lavender); color: #171020 !important; transform: translateY(-.2rem); }
-.menu-toggle { display: none; width: 4.2rem; height: 4.2rem; border: .1rem solid var(--line); background: transparent; color: white; border-radius: 50%; cursor: pointer; }
+.menu-toggle { display: none; width: 4.4rem; height: 4.4rem; border: .1rem solid var(--line); background: transparent; color: white; border-radius: 50%; cursor: pointer; }
 
 @media (max-width: 700px) {
   .header { padding: 1.4rem 0; }

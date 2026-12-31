@@ -57,7 +57,27 @@ a la FASE 1.
 
 ## FASE 3 — Mejoras del diseño (`modulo/mejoras-diseno`)
 
-- [ ] No iniciada.
+- [x] F3.1 Estados del formulario (enviando/éxito/error) — error en coral `--error: #e0b0a0`
+  (10.22:1 vs fondo), ícono de alerta y prefijo "Error:"; envío sigue en `mailto:` (FASE 5 sin
+  tocar).
+- [x] F3.2 Manrope y DM Mono alojadas en `public/fonts/` (3 `.woff2`), `font-display: swap`,
+  preload del peso principal; Google Fonts retirado.
+- [x] F3.3 Fondo de ruido → campo de partículas en canvas (revisión 2026-12-31, msg 468): 3
+  capas de profundidad, deriva y parpadeo, parallax con puntero fino, pausa en pestaña oculta,
+  estático con `prefers-reduced-motion`, respaldo al degradado base sin canvas. Opacidad ajustada
+  (pico 0.26) tras medir el peor caso de contraste — detalle en `specs/mejoras-diseno.md`.
+- [x] F3.4 Accesibilidad: enlace "Saltar al contenido", `.menu-toggle` a 44×44 px, `.back-top`
+  con área clicable ampliada, `.form-note` y `.project-index` con contraste AA (5.62:1 y 4.82:1).
+- [x] F3.5 Indicador de sección activa (`aria-current="true"` + subrayado fijo) vía
+  `src/scripts/nav-active.js`; menú móvil accesible ya venía de FASE 1.
+- [x] F3.6 `Proyecto.imagen` añadido (en `null` los 3); sin cambio visual mientras no haya imagen.
+- [x] F3.7 Sin cambios adicionales necesarios (cubierto por F3.2); 0 `<img>` en el sitio.
+- [x] F3.8 `html { overflow-x: hidden }` corrige la métrica; Hero y anillo decorativo sin tocar,
+  como pidió el usuario.
+
+**FASE 3 completa, verificada sin desbordes en 360/390/768/1280 px** (`astro check` 0 errores,
+`npm run build` sin avisos, `semgrep` 0 hallazgos, medición en Chrome DevTools — detalle en
+`specs/mejoras-diseno.md`). **Detenida antes de fusionar en `develop`**, según instrucción.
 
 ## FASE 4 — SEO (`modulo/seo`)
 

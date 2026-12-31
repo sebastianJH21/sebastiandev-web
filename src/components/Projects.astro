@@ -19,7 +19,11 @@ const visuales = [
 			<div class="project-list">
 				{proyectos.map((proyecto, i) => (
 					<article class="project-card reveal" data-tilt>
-						<div class="project-visual" set:html={visuales[i] ?? visuales[visuales.length - 1]} />
+						{proyecto.imagen ? (
+							<div class="project-visual"><img src={proyecto.imagen} alt={proyecto.titulo} loading="lazy" /></div>
+						) : (
+							<div class="project-visual" set:html={visuales[i] ?? visuales[visuales.length - 1]} />
+						)}
 						<div class="project-info">
 							<div class="project-kicker"><span></span> {proyecto.kicker}</div>
 							<h3>{proyecto.titulo}</h3>
