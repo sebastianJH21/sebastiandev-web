@@ -62,7 +62,10 @@ a la FASE 1.
   tocar).
 - [x] F3.2 Manrope y DM Mono alojadas en `public/fonts/` (3 `.woff2`), `font-display: swap`,
   preload del peso principal; Google Fonts retirado.
-- [x] F3.3 Fondo de ruido: patrón de puntos estático (sin `feTurbulence`), mismo `opacity: .16`.
+- [x] F3.3 Fondo de ruido → campo de partículas en canvas (revisión 2026-12-31, msg 468): 3
+  capas de profundidad, deriva y parpadeo, parallax con puntero fino, pausa en pestaña oculta,
+  estático con `prefers-reduced-motion`, respaldo al degradado base sin canvas. Opacidad ajustada
+  (pico 0.26) tras medir el peor caso de contraste — detalle en `specs/mejoras-diseno.md`.
 - [x] F3.4 Accesibilidad: enlace "Saltar al contenido", `.menu-toggle` a 44×44 px, `.back-top`
   con área clicable ampliada, `.form-note` y `.project-index` con contraste AA (5.62:1 y 4.82:1).
 - [x] F3.5 Indicador de sección activa (`aria-current="true"` + subrayado fijo) vía

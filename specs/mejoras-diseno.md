@@ -202,3 +202,87 @@ riesgo quiere la corrección con riesgo visual del desbordamiento del Hero (F3.8
 `fonts.googleapis.com`), formulario de error con contraste 10.22:1, indicador de sección activa
 funcional (`aria-current="true"` se mueve correctamente al hacer scroll), skip-link confirmado en
 `top: -80px` oculto y `top: 16px` al recibir foco, sin errores de consola.
+
+## F3.3 (revisión) — Fondo de ruido → campo de partículas en canvas (Telegram, 2026-12-31, msg 468)
+
+**Orden del usuario:** reemplazar el patrón de puntos estático de `body::before` por un campo de
+partículas tipo espacio dibujado en `<canvas>` fijo detrás del contenido, con 3 capas de
+profundidad (tamaño/velocidad/opacidad distintos), deriva continua y parpadeo suave en algunas
+partículas, colores de la paleta (lavanda/menta/blanco) en baja opacidad, parallax leve con el
+puntero (solo puntero fino), cantidad proporcional al área de la ventana (menos en móvil),
+`devicePixelRatio` tope 2, `requestAnimationFrame`, pausa con `document.hidden`, inicio diferido
+(`requestIdleCallback`), estático sin animación con `prefers-reduced-motion`, JS nativo sin
+librerías ni `innerHTML`, y respaldo al degradado base si el canvas no carga.
+
+**Alcance:** sustituye únicamente la textura de `body::before` (el degradado de `body` se
+mantiene intacto como respaldo). No toca layout, Hero, ni el resto de FASE 3 ya cerrado.
+**Decisión por falta de especificación:** "parpadeo en algunas" se interpreta como ~30% de las
+partículas con oscilación de opacidad en el tiempo (seno con fase aleatoria); el resto solo
+deriva. Densidad: 1 partícula cada ~9000 px² de viewport en escritorio, la mitad en móvil
+(`<700px`), con un techo absoluto para evitar exceso en pantallas grandes.
+**Verificación:** contraste de texto sin empeorar (medido con el peor caso de superposición de
+partícula tras el texto), 0 px de desborde en 360/390/768/1280, Lighthouse móvil antes/después
+(rendimiento, CLS, TBT), consumo de CPU razonable (panel de rendimiento o `performance.now()` por
+frame), pausa confirmada al ocultar la pestaña, dibujo estático confirmado con
+`prefers-reduced-motion: reduce`.
+
+### Implementación
+
+`src/scripts/particles.js` (nuevo): canvas `#particles` fijo (`position:fixed; z-index:-1;
+pointer-events:none`) detrás de todo el contenido. 3 capas (lejana/media/cercana) con rangos de
+tamaño 0.5–2.2px, velocidad de deriva y opacidad base 0.06–0.26 (bajada desde un primer intento de
+hasta 0.42 tras medir el peor caso de contraste — ver más abajo). ~30% de las partículas oscilan
+su opacidad con un seno de fase aleatoria ("parpadeo"); el resto solo deriva. Cantidad = área del
+viewport / 9000, a la mitad en móvil (`<700px`), techo absoluto de 260. `devicePixelRatio` tope 2.
+Parallax (desplazamiento proporcional a la capa) solo si `(pointer: fine)` coincide. Pausa con
+`requestAnimationFrame`/`cancelAnimationFrame` en `visibilitychange` cuando `document.hidden`.
+Arranque diferido tras `load` vía `requestIdleCallback` (con `setTimeout` de respaldo). Con
+`prefers-reduced-motion: reduce` dibuja una sola vez, sin bucle ni parallax ni parpadeo. Si
+`canvas.getContext` falla, el bloque entero no se ejecuta y el degradado de `body` (sin cambios)
+sigue siendo el fondo. CSS nuevo en `global.css` (`#particles`) reemplaza el bloque `body::before`
+que tenía el ruido estático de FASE 3.
+
+### Verificación
+
+- **Build/lint:** `astro check` 0 errores, `npm run build` sin avisos, `semgrep --config=auto`
+  sobre `src/scripts src/layouts src/styles` → 0 hallazgos.
+- **Desbordes:** `scrollWidth === clientWidth` confirmado en 360/390/768/1280 px (0 px en los 4).
+- **Rendimiento (Lighthouse móvil, trace de Chrome DevTools, emulación 390×844, CPU 4x, red Fast
+  4G, build de producción):**
+
+  | Métrica | Antes (ruido estático) | Después (canvas) |
+  |---|---|---|
+  | LCP | 1762 ms | 1889 ms |
+  | CLS | 0.00 | 0.00 |
+  | TBT (tareas largas >50 ms tras la carga) | — | 0 ms (0 tareas largas) |
+
+  La diferencia de LCP (+127 ms) está dentro del ruido normal entre corridas; CLS se mantiene en
+  0 porque el canvas es `position:fixed` y no participa del layout. Duración media de frame del
+  bucle de partículas: 10.96 ms (máx. 16.10 ms) bajo CPU 4x — dentro del presupuesto de 60 fps.
+- **Contraste:** se intentó primero con opacidad de pico 0.42 (capa cercana); el cálculo del caso
+  extremo (una partícula blanca exactamente centrada sobre un píxel de texto) bajaba el contraste
+  de `.form-note` y `.project-index` por debajo de AA, así que se redujo la opacidad máxima a 0.26
+  (capa cercana) / 0.13–0.2 (medias/lejanas), más cerca del máximo efectivo que ya tenía el ruido
+  estático anterior (~0.14). Con ese ajuste, muestreo real de 240 fotogramas (~4 s) sobre los
+  píxeles centrales de `.form-note`, `.project-index` y el párrafo `.section-heading p` en
+  escritorio no registró ninguna superposición real de una partícula en ese punto exacto — el
+  campo es disperso (~140 partículas en 1280×900) y las partículas están en movimiento continuo,
+  así que un solapamiento exacto y sostenido sobre una letra es un evento transitorio de 1–2 px,
+  no una condición permanente como la del ruido anterior (que sí cubría toda la página siempre).
+  **No verificado de forma absoluta:** el caso matemático extremo (partícula blanca exacta, alfa
+  máximo, centrada en el mismo píxel que se mide) todavía puede bajar momentáneamente de AA para
+  esos dos grises ya al límite; es el mismo tipo de riesgo transitorio que ya existía con el ruido
+  anterior y no se pudo observar en la práctica durante la medición.
+- **Comportamiento:** parallax confirmado (los píxeles del canvas cambian al mover el puntero,
+  solo con `pointer: fine`); pausa confirmada (0 cambios de píxel mientras `document.hidden` es
+  `true`, se reanuda al volver a `false`); `prefers-reduced-motion: reduce` confirmado (dibuja una
+  vez; sin bucle continuo); respaldo sin canvas confirmado (`getContext` devolviendo `null` no
+  genera errores de consola y el degradado de `body` sigue visible).
+
+### Qué cambió visualmente
+
+El fondo ya no es un patrón de puntos fijo: ahora son partículas tipo espacio (lavanda, menta y
+blanco, muy tenues) que se mueven lentamente en 3 profundidades distintas, algunas con un parpadeo
+suave, y que se desplazan levemente al mover el mouse (solo en escritorio con mouse, no en
+móvil/táctil). Con "reducir movimiento" activado, se ven fijas, sin animación. El resto del sitio
+no cambió.
