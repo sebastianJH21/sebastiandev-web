@@ -34,3 +34,17 @@ detectado durante la FASE 1); empieza a registrar desde aquí en adelante.
 > Sigue con la FASE 3 (módulo mejoras-diseno), rama modulo/mejoras-diseno desde develop. Primero
 > lista el estado medido actual de cada uno de los 8 puntos y dime qué cambio altera la apariencia
 > antes de aplicarlo. Sigue tu ciclo SDD. Al terminar detente. Reporte final por punto.
+
+## 2026-12-31 — Telegram (msg 462)
+
+> Decisiones FASE 3:
+> 1. Error del formulario: coral suave y apagado (que combine con la paleta oscura), con ícono de
+>    alerta y prefijo "Error:"; no rojo puro. Verifica contraste AA.
+> 2. Ruido: acepto el grano estático más ligero.
+> 3. Contraste y botón de menú: aplica ambos (aclarar los 2 grises, botón de menú a 44px).
+> 4. Sección activa: mismo subrayado del hover pero fijo, más aria-current="true" en el enlace.
+> 5. Hero: corrige solo la métrica del desborde, sin recortar el Hero ni tocar el anillo.
+>
+> Implementa la FASE 3 completa y al terminar mide a 360, 390, 768 y 1280 px (sin desbordes) y
+> dime qué cambió visualmente para que yo lo revise. Detente antes de fusionar. Reporte final por
+> punto.

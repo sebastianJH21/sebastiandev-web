@@ -13,8 +13,10 @@
 .field input:focus, .field textarea:focus { border-color: var(--purple); }
 .field textarea { min-height: 9.4rem; }
 .form-bottom { display: flex; justify-content: space-between; align-items: center; gap: 1.5rem; margin-top: .7rem; }
-.form-note { max-width: 18rem; color: #777082; font-size: .9rem; line-height: 1.6; }
-.form-status { min-height: 1.7rem; color: var(--mint); font-size: 1rem; line-height: 1.5; }
+.form-note { max-width: 18rem; color: #8d8697; font-size: .9rem; line-height: 1.6; }
+.form-status { display: flex; align-items: center; gap: .6rem; min-height: 1.7rem; color: var(--mint); font-size: 1rem; line-height: 1.5; }
+.form-status[data-state="error"] { color: var(--error); }
+.form-status[data-state="error"]::before { content: "⚠"; }
 
 @media (max-width: 900px) {
   .contact-shell { gap: 4rem; padding: 4.2rem; }

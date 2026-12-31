@@ -6,6 +6,8 @@ export interface Proyecto {
 	tags: string[];
 	/** Enlace real al proyecto; null mientras no haya autorización para publicarlo (FASE 2, F2.3). */
 	enlace: string | null;
+	/** Ruta de imagen real; null mientras no se entregue (FASE 2/3). Sin imagen, se usa la maqueta CSS. */
+	imagen: string | null;
 }
 
 /**
@@ -31,6 +33,7 @@ export const proyectos: Proyecto[] = [
 			"Una plataforma para profesionales de psicología que reúne presencia web, gestión de contenidos, agenda de citas y administración de pacientes en un solo lugar.",
 		tags: ["PHP", "CMS", "Gestión de citas", "Producto propio"],
 		enlace: null,
+		imagen: null,
 	},
 	{
 		indice: "02 — 03",
@@ -40,6 +43,7 @@ export const proyectos: Proyecto[] = [
 			"Rediseño de la experiencia de un panel de seguimiento, con una interfaz más clara, jerarquía visual consistente y una presentación de datos enfocada en facilitar el trabajo diario.",
 		tags: ["UI / UX", "Dashboard", "Rediseño", "Web"],
 		enlace: null,
+		imagen: null,
 	},
 	{
 		indice: "03 — 03",
@@ -49,5 +53,6 @@ export const proyectos: Proyecto[] = [
 			"Simulador web con interfaz React, compilación con Vite y un servicio Node.js que expone la API para consultar información y alimentar la experiencia.",
 		tags: ["React", "Vite", "Node.js", "API"],
 		enlace: null,
+		imagen: null,
 	},
 ];

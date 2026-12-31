@@ -132,3 +132,73 @@ punto con impacto visual): color de error del formulario (F3.1), aceptar el camb
 patrón del fondo de ruido (F3.3), confirmar los dos cambios de contraste y el tamaño del botón de
 menú (F3.4), estilo del indicador de sección activa (F3.5), y si además de la corrección sin
 riesgo quiere la corrección con riesgo visual del desbordamiento del Hero (F3.8).
+
+## Decisiones del usuario (Telegram, 2026-12-30, msg 462)
+
+1. F3.1: coral suave y apagado para error, con ícono de alerta y prefijo "Error:"; verificar AA.
+2. F3.3: acepta el grano estático más ligero.
+3. F3.4: aplicar los dos ajustes de contraste y el botón de menú a 44px.
+4. F3.5: mismo subrayado del hover pero fijo, más `aria-current="true"`.
+5. F3.8: solo corregir la métrica del desborde, sin recortar el Hero ni el anillo.
+
+## Implementación y verificación (2026-12-31)
+
+- **F3.1:** `.form-status` ahora tiene 3 estados vía `data-state` (`sending`/`success`/`error`),
+  controlados desde `contact-form.js`. Error usa `--error: #e0b0a0` (coral suave) con ícono `⚠`
+  (`::before`) y el texto antepone "Error:". Contraste `#e0b0a0` vs `--bg` `#0b0a10` = **10.22:1**
+  (supera AA y AAA). Envío sigue siendo `mailto:` (sin tocar FASE 5); se agrega un estado
+  "sending" de 400 ms antes de abrir el cliente de correo, solo para mostrar el diseño del estado
+  intermedio.
+- **F3.2:** Manrope (variable, 400–800) y DM Mono (400 y 500) alojadas en `public/fonts/*.woff2`
+  (3 archivos, subconjunto "latin" que cubre el español), declaradas en `global.css` con
+  `font-display: swap`; se quitaron las etiquetas de Google Fonts de `BaseLayout.astro` y se
+  añadió `<link rel="preload">` para el peso principal (Manrope).
+- **F3.3:** `body::before` reemplaza el filtro `feTurbulence` por un patrón fijo de puntos (SVG
+  estático, sin recálculo en cada pintado), mismo `opacity: .16`.
+- **F3.4:** enlace "Saltar al contenido" (oculto hasta recibir foco, `top: -8rem` → `1.6rem`);
+  `.menu-toggle` a 44×44 px; `.back-top` con padding+margen negativo para ampliar su área
+  clicable sin mover el texto visible; `.form-note` `#777082→#8d8697` (4.15:1 → 5.62:1) y
+  `.project-index` `#696174→#827a90` (3.34:1 → 4.82:1), ambos ahora cumplen AA.
+- **F3.5:** `src/scripts/nav-active.js` (nuevo) marca con `IntersectionObserver` el enlace de la
+  sección visible: añade clase `.active` (mismo subrayado que `:hover`, ya existente en
+  `header.css`) y `aria-current="true"`; se retira de los demás enlaces.
+- **F3.6:** `Proyecto.imagen: string | null` añadido a `src/data/projects.ts` (los 3 en `null`);
+  `Projects.astro` usa la maqueta CSS mientras no haya imagen — sin cambio visual hoy.
+- **F3.7:** sin cambios adicionales (cubierto por F3.2); sigue sin haber `<img>` en el sitio.
+- **F3.8:** `html { overflow-x: hidden }` añadido en `global.css` (antes solo estaba en `body`).
+  No se tocó `.hero`/`.hero-art` ni el anillo `.orbit`, como pidió el usuario.
+
+### Medición final (sin desbordes)
+
+`document.documentElement.scrollWidth` vs `clientWidth`, antes → después:
+
+| Ancho | Antes | Después |
+|---|---|---|
+| 360 px | 470 (110 de más) | **360 (0)** |
+| 390 px | 501 (111 de más) | **390 (0)** |
+| 768 px | 863 (110 de más) | **753 (0)** |
+| 1280 px | 1375 (110 de más) | **1265 (0)** |
+
+### Qué cambió visualmente (para que el usuario lo revise)
+
+- Botón de menú móvil ligeramente más grande (42→44 px).
+- Enlace de la sección visible ahora queda subrayado en el menú de escritorio mientras se hace
+  scroll (antes solo al pasar el mouse).
+- Mensaje de error del formulario ahora se ve en un tono coral suave con un ícono de alerta y el
+  texto empieza con "Error:" (antes todo mensaje era color menta); también aparece un mensaje
+  breve "Preparando tu mensaje…" antes de abrir el correo.
+- El grano de fondo es ahora un patrón de puntos fijo en vez del ruido animado/procedural
+  (mismo nivel de opacidad, patrón ligeramente distinto).
+- Dos textos pequeños (nota del formulario y el índice "01 — 03" de los proyectos) se ven un poco
+  más claros.
+- El resto (tipografías, maquetas de proyecto, Hero, layout general) es visualmente idéntico a
+  FASE 1/2.
+
+### Verificación
+
+`astro check` → 0 errores; `npm run build` → sin avisos; `semgrep --config=auto` sobre
+`src/scripts src/components src/layouts src/data src/styles` → 0 hallazgos; Chrome DevTools:
+0 px de desborde en 360/390/768/1280, fuentes servidas desde `localhost` (sin peticiones a
+`fonts.googleapis.com`), formulario de error con contraste 10.22:1, indicador de sección activa
+funcional (`aria-current="true"` se mueve correctamente al hacer scroll), skip-link confirmado en
+`top: -80px` oculto y `top: 16px` al recibir foco, sin errores de consola.

@@ -13,7 +13,7 @@
 .project-info p { max-width: 45.5rem; color: var(--muted); font-size: 1.3rem; line-height: 1.9; margin: 0; }
 .project-tags { display: flex; flex-wrap: wrap; gap: .7rem; margin-top: 2.3rem; }
 .project-tags span { padding: .7rem 1rem; border: .1rem solid rgba(226,215,255,.12); border-radius: 9.9rem; color: #9b92a8; font: .9rem var(--mono); }
-.project-index { position: absolute; right: 2.5rem; bottom: 2.2rem; color: #696174; font: 1rem var(--mono); }
+.project-index { position: absolute; right: 2.5rem; bottom: 2.2rem; color: #827a90; font: 1rem var(--mono); }
 .project-open { display: inline-flex; align-items: center; gap: 1rem; margin-top: 2.6rem; color: var(--lavender); font-size: 1.1rem; font-weight: 700; }
 .project-open svg { transition: transform .25s; }
 .project-open:hover svg { transform: translate(.4rem, -.4rem); }

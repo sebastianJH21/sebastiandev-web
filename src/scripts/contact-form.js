@@ -7,18 +7,28 @@ const CONTACT_EMAIL = site.contactEmail;
 const contactForm = document.getElementById('contactForm');
 const formStatus = document.getElementById('formStatus');
 
+const setStatus = (state, message) => {
+  formStatus.dataset.state = state;
+  formStatus.textContent = message;
+};
+
 contactForm.addEventListener('submit', event => {
   event.preventDefault();
   if (!contactForm.reportValidity()) return;
 
   if (!CONTACT_EMAIL || CONTACT_EMAIL.includes('TU_CORREO')) {
-    formStatus.textContent = 'Antes de publicar, reemplaza CONTACT_EMAIL y el correo visible por tu dirección real.';
+    setStatus('error', 'Error: antes de publicar, reemplaza CONTACT_EMAIL y el correo visible por tu dirección real.');
     return;
   }
+
+  setStatus('sending', 'Preparando tu mensaje…');
 
   const data = new FormData(contactForm);
   const subject = encodeURIComponent(`Nuevo contacto web — ${data.get('name')}`);
   const body = encodeURIComponent(`Nombre: ${data.get('name')}\nCorreo: ${data.get('email')}\n\nProyecto:\n${data.get('project')}`);
-  window.location.href = `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`;
-  formStatus.textContent = 'Tu aplicación de correo debería abrirse con el mensaje preparado.';
+
+  setTimeout(() => {
+    window.location.href = `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`;
+    setStatus('success', 'Tu aplicación de correo debería abrirse con el mensaje preparado.');
+  }, 400);
 });

@@ -1,12 +1,38 @@
 @import "./tokens.css";
 
+@font-face {
+  font-family: "Manrope";
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url("/fonts/manrope-variable.woff2") format("woff2");
+}
+@font-face {
+  font-family: "DM Mono";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/dm-mono-400.woff2") format("woff2");
+}
+@font-face {
+  font-family: "DM Mono";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("/fonts/dm-mono-500.woff2") format("woff2");
+}
+
 html {
   font-size: 62.5%;
   scroll-behavior: smooth;
   scroll-padding-top: 10rem;
+  overflow-x: hidden;
 }
 
 * { box-sizing: border-box; }
+
+.skip-link { position: absolute; top: -8rem; left: 1.6rem; z-index: 2100; padding: 1.2rem 1.8rem; border-radius: .8rem; background: var(--lavender); color: #171020; font-size: 1.2rem; font-weight: 700; transition: top .2s ease; }
+.skip-link:focus { top: 1.6rem; }
 
 body {
   margin: 0;
@@ -28,7 +54,8 @@ body::before {
   z-index: -1;
   pointer-events: none;
   opacity: .16;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.20'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='15.7' cy='17.9' r='0.46' fill='white' opacity='0.42'/%3E%3Ccircle cx='14.2' cy='16.2' r='0.44' fill='white' opacity='0.74'/%3E%3Ccircle cx='18.9' cy='13.1' r='0.54' fill='white' opacity='0.69'/%3E%3Ccircle cx='21.0' cy='2.5' r='0.65' fill='white' opacity='0.42'/%3E%3Ccircle cx='21.5' cy='5.1' r='0.68' fill='white' opacity='0.54'/%3E%3Ccircle cx='5.6' cy='1.6' r='0.87' fill='white' opacity='0.78'/%3E%3Ccircle cx='3.9' cy='14.2' r='0.88' fill='white' opacity='0.39'/%3E%3Ccircle cx='13.4' cy='17.6' r='0.74' fill='white' opacity='0.44'/%3E%3Ccircle cx='5.5' cy='31.5' r='0.62' fill='white' opacity='0.42'/%3E%3Ccircle cx='17.5' cy='10.6' r='0.48' fill='white' opacity='0.69'/%3E%3Ccircle cx='11.3' cy='11.2' r='0.44' fill='white' opacity='0.76'/%3E%3Ccircle cx='7.6' cy='28.3' r='0.64' fill='white' opacity='0.42'/%3E%3Ccircle cx='19.3' cy='12.9' r='0.78' fill='white' opacity='0.63'/%3E%3Ccircle cx='4.4' cy='7.2' r='0.63' fill='white' opacity='0.35'/%3E%3Ccircle cx='1.5' cy='13.2' r='0.74' fill='white' opacity='0.62'/%3E%3Ccircle cx='30.6' cy='10.4' r='0.62' fill='white' opacity='0.55'/%3E%3C/svg%3E");
+  background-size: 9rem 9rem;
 }
 
 a { color: inherit; text-decoration: none; }
