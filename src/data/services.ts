@@ -3,6 +3,7 @@ export interface Servicio {
 	numero: string;
 	titulo: string;
 	descripcion: string;
+	icono: string;
 }
 
 export const serviciosHeading = {
@@ -20,6 +21,7 @@ export const servicios: Servicio[] = [
 		titulo: "Experiencias web",
 		descripcion:
 			"Sitios corporativos y landing pages que presentan tu negocio con claridad, personalidad y una experiencia pensada para convertir visitas en conversaciones.",
+		icono: `<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01"/>`,
 	},
 	{
 		slug: "aplicaciones-a-medida",
@@ -27,6 +29,7 @@ export const servicios: Servicio[] = [
 		titulo: "Aplicaciones a medida",
 		descripcion:
 			"Plataformas, paneles administrativos y sistemas internos para digitalizar procesos, centralizar información y darle más control a tu operación.",
+		icono: `<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h3M8 15h8M8 18h5"/>`,
 	},
 	{
 		slug: "tiendas-en-linea",
@@ -34,6 +37,7 @@ export const servicios: Servicio[] = [
 		titulo: "E-commerce y gestión",
 		descripcion:
 			"Tiendas online y herramientas de inventario, ventas y administración para que tu negocio pueda operar y vender en digital.",
+		icono: `<path d="M3 5h18l-2 14H5L3 5Z"/><path d="M3 5 2 3M8 9h8M9 13h6"/><circle cx="9" cy="21" r="1"/><circle cx="17" cy="21" r="1"/>`,
 	},
 	{
 		slug: "infraestructura",
@@ -41,5 +45,6 @@ export const servicios: Servicio[] = [
 		titulo: "Infraestructura y despliegue",
 		descripcion:
 			"Configuración de servidores, publicación de aplicaciones, integración de servicios y mejoras técnicas para mantener tus soluciones disponibles y preparadas para crecer.",
+		icono: `<path d="M4 18V6l8-3 8 3v12l-8 3-8-3Z"/><path d="m4 6 8 3 8-3M12 9v12M8 4.5l8 3"/>`,
 	},
 ];

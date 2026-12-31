@@ -118,3 +118,24 @@ detectado durante la FASE 1); empieza a registrar desde aquí en adelante.
 >    360/390/768/1280 px.
 > Sigue tu ciclo SDD. Detente antes de fusionar. Levanta el local por el túnel para que revise
 > los textos. Reporte final por punto.
+
+## 2026-12-31 — Mensaje 484 (Telegram)
+
+> Ajuste de UX (misma rama modulo/seo), además de la corrección de navegación:
+> 1. Tarjetas de servicio del inicio: toda la tarjeta es clicable y lleva a la página del
+>    servicio (un solo enlace por tarjeta, sin enlaces anidados; patrón de enlace extendido con
+>    ::after, o la tarjeta como <a>). Conserva "Ver servicio →" pero como indicador visual
+>    dentro de la tarjeta, más visible (contraste AA), con estados hover, focus-visible y activo
+>    claros, cursor pointer, y un nombre accesible que diga el servicio. Que se note que es
+>    pulsable también en móvil (sin depender del hover).
+> 2. Página de cada servicio, sección "Otros servicios": sustituye los enlaces de texto por
+>    tarjetas con el mismo estilo y componente que las del inicio (reutiliza el componente, no
+>    copies el marcado): ícono, título y descripción corta; toda la tarjeta clicable hacia ese
+>    servicio. Cuadrícula responsive (3 columnas en escritorio, 1 en móvil), sin desbordes a
+>    360/390/768/1280 px.
+> 3. Este patrón (tarjeta completa clicable con indicador) aplica también a las tarjetas de
+>    /servicios (el hub) y a cualquier otra tarjeta que lleve a otra página, ahora o después.
+>    Añádelo a CLAUDE.md del proyecto como regla: "Toda tarjeta que lleva a otra página es
+>    clicable en su totalidad y tiene indicador visible, en un solo componente reutilizable."
+> 4. Verifica con el rastreo de enlaces y mide el área clicable y el contraste. Indica el
+>    recorrido de clics. Reporte final por punto.

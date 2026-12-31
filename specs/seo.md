@@ -173,3 +173,37 @@ servicio. Cada página de servicio enlaza de vuelta a `/#contacto` y a `/servici
 
 Core Web Vitals móvil y 0px de desborde en 360/390/768/1280, repetidos sobre el build final con
 las páginas nuevas — ver sección de abajo.
+
+## Ajuste UX posterior — tarjetas de servicio clicables (msg. 484, misma rama modulo/seo)
+
+Petición del usuario, 4 puntos:
+
+1. **Tarjetas de `Services.astro` (inicio)**: toda la tarjeta clicable hacia `/servicios/<slug>`,
+   un solo enlace (patrón de enlace extendido, sin enlaces anidados), "Ver servicio →" como
+   indicador visual con contraste AA y estados hover/focus-visible/activo, nombre accesible que
+   incluya el título del servicio, visible sin depender de hover (afecta también móvil).
+   Criterio: 1 solo `<a>` por tarjeta, área clicable = toda la tarjeta (medida con
+   `getBoundingClientRect`), contraste del indicador ≥ 4.5:1, `:focus-visible` visible.
+2. **"Otros servicios" en `[slug].astro`**: sustituir los enlaces de texto por el mismo componente
+   de tarjeta (ícono + título + descripción corta), cuadrícula 3 columnas escritorio / 1 columna
+   móvil, sin desborde a 360/390/768/1280. Criterio: mismo componente reutilizado (no HTML
+   duplicado), 0 desbordes en las 4 anchuras.
+3. **Patrón reutilizable**: extraer el marcado de tarjeta a un componente único (`ServiceCard.astro`)
+   usado en ambos sitios y en cualquier tarjeta futura que enlace a otra página. Regla añadida a
+   `CLAUDE.md`. Criterio: `Services.astro` y `[slug].astro` importan el mismo componente.
+4. **Verificación**: rastreo de enlaces (ningún enlace roto, sin anidados), medición de área
+   clicable y contraste con script en navegador headless, sin capturas.
+
+Alcance real que esto implica: mover el ícono SVG de cada servicio (hoy un array posicional en
+`Services.astro`) a `src/data/services.ts` (`Servicio.icono`), para que el componente compartido
+pueda renderizar el ícono correcto por slug en cualquier contexto, no solo por índice de la
+cuadrícula del inicio.
+
+Decisión por falta de especificación: "corrección de navegación" (mencionada en el mensaje pero
+sin un punto propio) se interpreta como los puntos 1-2 — no se encontró otro defecto de
+navegación en el código ni en las specs existentes; no se investiga ni se cambia nada adicional
+de navegación sin que el usuario lo confirme.
+
+No se toca: la cuadrícula de `/servicios` (el hub) porque esa página no existe todavía en el
+proyecto (no hay ruta `src/pages/servicios/index.astro`); la regla en `CLAUDE.md` deja el patrón
+listo para cuando se cree.

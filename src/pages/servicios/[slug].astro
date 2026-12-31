@@ -2,6 +2,7 @@
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import Header from "../../components/Header.astro";
 import Footer from "../../components/Footer.astro";
+import ServiceCard from "../../components/ServiceCard.astro";
 import "../../styles/components/process.css";
 import { servicios } from "../../data/services";
 import { servicePages } from "../../data/service-pages";
@@ -85,11 +86,9 @@ const breadcrumbLd = {
 			{otros.length > 0 && (
 				<nav class="otros-servicios" aria-label="Otros servicios">
 					<h2>Otros servicios</h2>
-					<ul>
-						{otros.map(s => (
-							<li><a class="text-link" href={`/servicios/${s.slug}`}>{s.titulo} →</a></li>
-						))}
-					</ul>
+					<div class="otros-grid">
+						{otros.map(s => <ServiceCard servicio={s} />)}
+					</div>
 				</nav>
 			)}
 		</div>
@@ -112,7 +111,7 @@ const breadcrumbLd = {
 	.process-grid { margin-bottom: 1.6rem; }
 	.proceso-nota { max-width: 60rem; margin: 2.4rem 0 6rem; font-size: 1.4rem; }
 	.cta { margin-bottom: 8rem; }
-	.otros-servicios ul { display: flex; flex-wrap: wrap; gap: 1.2rem 3.2rem; padding: 0; margin: 0; list-style: none; }
+	.otros-servicios { margin-bottom: 4rem; }
 
 	@media (max-width: 700px) {
 		.service-page { padding: 11rem 0 7rem; }

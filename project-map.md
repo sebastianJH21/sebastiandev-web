@@ -93,6 +93,11 @@ a la FASE 1.
 - [x] F4.10 Política de privacidad (`src/pages/privacidad.astro`), enlazada desde el pie.
 - [ ] F4.9 Verificación Search Console/Bing — diferida a FASE 6 (necesita sitio desplegado).
 - [ ] F4.11 Checklist final — pendiente del cierre completo de FASE 4.
+- [x] F4.12 Tarjetas de servicio clicables en su totalidad (inicio y "Otros servicios"),
+  componente único `ServiceCard.astro`, regla añadida a `CLAUDE.md` (msg. 484) — verificado:
+  `astro check` 0 errores, `npm run build` 8 páginas, 1 enlace por tarjeta sin anidados (rastreo
+  en 5 páginas, 0 rotos), contraste del indicador 13.9:1, foco visible, área clicable = tarjeta
+  completa salvo el radio de esquina, 1/2/3 columnas en 360-390/768/1280 sin desborde.
 
 ## FASE 5 — Formulario de contacto funcionando (`modulo/contacto-api`)
 

@@ -1,0 +1,25 @@
+---
+import "../styles/components/services.css";
+import type { Servicio } from "../data/services";
+
+interface Props {
+	servicio: Servicio;
+	class?: string;
+}
+
+const { servicio, class: className = "" } = Astro.props;
+---
+
+<article class={`service-card ${className}`.trim()}>
+	<div class="service-top">
+		<span class="service-icon">
+			<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" set:html={servicio.icono} />
+		</span>
+		<span class="service-number">{servicio.numero}</span>
+	</div>
+	<h3>{servicio.titulo}</h3>
+	<p>{servicio.descripcion}</p>
+	<a class="service-link" href={`/servicios/${servicio.slug}`} aria-label={`Ver servicio: ${servicio.titulo}`}>
+		Ver servicio <span aria-hidden="true">→</span>
+	</a>
+</article>

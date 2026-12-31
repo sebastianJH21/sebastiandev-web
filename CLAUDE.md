@@ -48,6 +48,7 @@ Estas reglas aplican SIEMPRE a todas las fases:
 - Todos los textos visibles en español.
 - No romper lo hecho en fases anteriores.
 - Reutilizar componentes antes de crear nuevos.
+- Toda tarjeta que lleva a otra página es clicable en su totalidad y tiene indicador visible, en un solo componente reutilizable (ver `src/components/ServiceCard.astro`).
 
 ---
 
