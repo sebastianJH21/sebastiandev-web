@@ -57,7 +57,10 @@ a la FASE 1.
 
 ## FASE 3 — Mejoras del diseño (`modulo/mejoras-diseno`)
 
-- [ ] No iniciada.
+- [~] Estado medido de los 8 puntos registrado en `specs/mejoras-diseno.md`; ningún cambio de
+  código aplicado todavía. Esperando que el usuario responda las preguntas de apariencia antes de
+  implementar (F3.1 color de error, F3.3 patrón de ruido, F3.4 contraste/tamaño del botón de
+  menú, F3.5 estilo del indicador activo, F3.8 recorte del Hero).
 
 ## FASE 4 — SEO (`modulo/seo`)
 
