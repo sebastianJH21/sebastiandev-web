@@ -1,0 +1,14 @@
+{
+  "name": "Sebastian Jimenez — Desarrollo digital",
+  "short_name": "Sebastian Jimenez",
+  "description": "Desarrollo de software, productos digitales y experiencias web a medida.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#0b0a10",
+  "theme_color": "#0b0a10",
+  "lang": "es",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

@@ -1,0 +1,24 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout
+	title="Página no encontrada — Sebastian Jimenez"
+	description="La página que buscas no existe o se movió. Vuelve al inicio de sebastiandev.pro."
+	noindex
+>
+	<main id="contenido" class="not-found">
+		<div class="container">
+			<span class="eyebrow">404</span>
+			<h1>Esta página no existe.</h1>
+			<p class="muted">El enlace puede estar roto o la página se movió. Vuelve al inicio para seguir navegando.</p>
+			<a class="button-primary" href="/"><span>Volver al inicio</span></a>
+		</div>
+	</main>
+</BaseLayout>
+
+<style>
+	.not-found { min-height: 70vh; display: flex; align-items: center; }
+	.not-found h1 { margin: 1.6rem 0 1.2rem; font-size: clamp(3.2rem, 6vw, 5.6rem); letter-spacing: -.03em; }
+	.not-found p { max-width: 48rem; margin-bottom: 3.2rem; font-size: 1.6rem; line-height: 1.7; }
+</style>

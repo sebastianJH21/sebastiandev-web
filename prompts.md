@@ -79,3 +79,20 @@ detectado durante la FASE 1); empieza a registrar desde aquí en adelante.
 >
 > Dime qué cambió visualmente. Levanta el local por el túnel para probar. No fusiones hasta que
 > yo confirme. Reporte final por punto.
+
+## 2026-12-31 — Mensaje 471 (Telegram)
+
+> Aprobado FASE 3 con el fondo de partículas. Fusiona modulo/mejoras-diseno en develop
+> (autorizado) y sigue con la FASE 4 (módulo seo), rama modulo/seo desde develop.
+>
+> Empieza solo por la estrategia: investiga con fuentes actuales (documentación de Google Search
+> Central) y deja docs/seo.md con público objetivo, intención de búsqueda, palabras clave
+> principales y secundarias, qué página ataca cada una, y la lista propuesta de páginas de
+> servicio y casos de estudio. No inventes volúmenes de búsqueda; si no puedes verificarlos,
+> dilo.
+> Implementa de inmediato solo lo técnico que no depende de esa aprobación: metadatos únicos por
+> página, canónicas, Open Graph y Twitter Card, JSON-LD validado, sitemap.xml, robots.txt,
+> favicon y manifiesto, 404 propia, página de privacidad, Core Web Vitals medidos en móvil. NO
+> crees páginas de servicio, casos de estudio ni blog hasta que yo apruebe la lista de
+> docs/seo.md. Los proyectos de empresa no se publican con detalle. Cuando tengas la estrategia
+> lista, detente y envíamela para aprobarla. Reporte final por punto.

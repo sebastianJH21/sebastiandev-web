@@ -1,0 +1,118 @@
+# FASE 4 — Módulo seo
+
+Desglose SDD de la orden del usuario (Telegram, 2026-12-31, msg 471). IDs con prefijo `F4.`
+(ya numerados en `plan-implementacion.md`). Cubre solo lo técnico autorizado de inmediato;
+F4.6, F4.7 y F4.8 quedan bloqueados hasta que el usuario apruebe `docs/seo.md`.
+
+## F4.1 — Estrategia
+
+**Intención:** definir público, intención de búsqueda, palabras clave y páginas propuestas antes
+de tocar código, con fuentes verificadas (no mitos, no volúmenes inventados).
+**Criterio de aceptación:** `docs/seo.md` existe con las secciones que pide `CLAUDE.md`.
+**Verificación:** lectura de `docs/seo.md`; búsquedas registradas con sus fuentes.
+**Estado:** hecho — ver `docs/seo.md`. Pendiente de aprobación del usuario antes de F4.6/F4.7/F4.8.
+
+## F4.2 — Metadatos únicos, canónica, Open Graph, Twitter Card
+
+**Intención:** que cada página tenga título/descripción propios, URL canónica inequívoca, y una
+vista previa de enlace consistente en redes.
+**Criterio de aceptación:** `<link rel="canonical">` calculado desde `Astro.site`/`Astro.url` en
+cada página; `og:title`, `og:description`, `og:image` (1200×630, imagen propia, no inventada —
+diseñada con la paleta del sitio), `og:url`, `og:type`, `twitter:card=summary_large_image` y
+equivalentes.
+**Alcance:** aplica a las páginas que existen hoy (inicio, 404, privacidad); la estructura queda
+lista para que páginas futuras (F4.6/F4.7) solo pasen `title`/`description` distintos.
+**Verificación:** lectura del HTML compilado; comprobación de que la imagen OG carga (200) y mide
+1200×630.
+
+## F4.3 — JSON-LD (`Person`, `ProfessionalService`, `WebSite`)
+
+**Intención:** describir a Sebastian Jimenez y el sitio en datos estructurados válidos.
+**Criterio de aceptación:** 3 bloques `<script type="application/ld+json">` con `@context`
+`https://schema.org`, cada uno con las propiedades requeridas de su tipo, usando solo datos ya
+visibles en el sitio (nombre, descripción, URL, redes sociales si las hay). Sin `FAQPage`
+(no hay preguntas frecuentes reales visibles todavía) ni `BreadcrumbList` (sitio de una sola
+página, sin jerarquía que mostrar).
+**Decisión por falta de especificación:** `ProfessionalService` no tiene beneficio de resultado
+enriquecido confirmado por Google para un freelancer remoto (ver `docs/seo.md`); se incluye de
+todas formas porque lo pide `CLAUDE.md` y es semánticamente correcto.
+**Verificación:** cada bloque parsea como JSON válido (`JSON.parse`); propiedades requeridas
+presentes contra la referencia de schema.org. No se pudo correr la Rich Results Test de Google
+(exige una URL pública desplegada, y el sitio no está en producción todavía) — queda anotado como
+no verificado contra esa herramienta específica.
+
+## F4.4 — `sitemap.xml`, `robots.txt`, favicon/iconos/manifiesto, 404 propia
+
+**Intención:** que los rastreadores encuentren y entiendan el sitio, y que una URL rota muestre
+una página propia en vez de un error genérico.
+**Criterio de aceptación:** `sitemap.xml` generado en la compilación con las páginas públicas
+reales (no la 404); `robots.txt` que permite el rastreo y referencia el sitemap; iconos
+(favicon ya existente, PNG 192/512, apple-touch-icon) y `site.webmanifest`; `src/pages/404.astro`
+con el mismo diseño del sitio y enlace de vuelta al inicio.
+**Verificación:** `npm run build` genera `dist/sitemap.xml` y `dist/robots.txt`; `astro check` sin
+errores; comprobación visual/medida de la 404 (sin desbordes, mismo sistema de diseño).
+
+## F4.5 — Core Web Vitals en móvil
+
+**Intención:** confirmar que el sitio sigue rindiendo bien después de los cambios de FASE 3 y 4.
+**Criterio de aceptación:** medición de LCP, CLS e INP/TBT con Chrome DevTools (trace de
+rendimiento) emulando móvil, sobre la build de producción.
+**Verificación:** números reportados, comparados contra los objetivos de `CLAUDE.md` (FASE 7:
+Lighthouse ≥95, pero esa es la fase de auditoría final; aquí solo se mide y se reporta, sin
+bloquear FASE 4 por eso).
+
+## F4.10 — Política de privacidad
+
+**Intención:** página real y honesta sobre qué datos trata el sitio hoy (ninguno recolectado
+activamente: no hay analítica, el formulario de contacto sigue siendo `mailto:` hasta FASE 5).
+**Criterio de aceptación:** `src/pages/privacidad.astro` con contenido verídico al estado actual
+del sitio, sin inventar servicios ni promesas que no se cumplen todavía (se actualizará cuando
+FASE 5 active el envío real y si se aprueba una analítica).
+**Verificación:** lectura del contenido contra el estado real del repositorio (sin cookies, sin
+analítica, formulario `mailto:`).
+
+## Bloqueado hasta aprobación de `docs/seo.md`
+
+- F4.6 Páginas de servicio.
+- F4.7 Páginas de casos de estudio.
+- F4.8 Estructura de blog/recursos.
+
+## Diferido
+
+- F4.9 Verificación Search Console/Bing: solo se puede completar con el sitio desplegado
+  (FASE 6); por ahora `docs/seo.md` documenta los pasos pendientes para el usuario.
+- F4.11 Checklist final de SEO: se cierra al final de esta tarea con lo verificado y lo no
+  verificado, no antes.
+
+## Implementación y verificación (2026-12-31)
+
+- **F4.2:** `BaseLayout.astro` calcula `canonicalUrl` desde `Astro.site`/`Astro.url.pathname` y
+  añade `og:*`/`twitter:*` con `public/og-image.png` (1200×630, diseño propio renderizado con la
+  tipografía y paleta del sitio, no una captura ni un enlace inventado). Nuevo prop `noindex` para
+  páginas que no deben indexarse (usado en `404.astro`).
+- **F4.3:** 3 bloques JSON-LD (`Person`, `ProfessionalService`, `WebSite`) en todas las páginas,
+  generados desde datos ya visibles (nombre, descripción, URL, redes de `src/data/site.ts` si
+  existen). Parsean como JSON válido y traen las propiedades requeridas de cada tipo.
+- **F4.4:** `src/pages/sitemap.xml.ts` (lista `/` y `/privacidad`, no la 404), `public/robots.txt`,
+  `public/site.webmanifest`, `public/icon-192.png`, `public/icon-512.png`,
+  `public/apple-touch-icon.png` (generados a partir del monograma real del sitio, no inventados),
+  `src/pages/404.astro` con el mismo sistema de diseño y `noindex`.
+- **F4.5:** Core Web Vitals móvil (Chrome DevTools, emulación 390×844, CPU 4x, red Fast 4G, build
+  de producción): LCP 1818–2297 ms (2 corridas, variación normal de medición — similar al rango ya
+  visto en FASE 3), **CLS 0.00** en ambas corridas. El mayor cuello de botella señalado
+  (`RenderBlocking`, ~450–490 ms estimados) son las 2 hojas de estilo del sitio, preexistentes de
+  FASE 1–3, no algo que esta tarea haya introducido.
+- **F4.10:** `src/pages/privacidad.astro`, contenido verificado contra el estado real del
+  repositorio (sin cookies, sin analítica, formulario `mailto:` sin servidor propio). Enlazada
+  desde el pie de página para que no quede huérfana.
+
+### Verificación
+
+`astro check` → 0 errores; `npm run build` → 3 páginas generadas (`/`, `/404`, `/privacidad`) más
+`/sitemap.xml`; `semgrep --config=auto` sobre `src/pages src/layouts src/components/Footer.astro
+public/site.webmanifest` → 0 hallazgos; Chrome DevTools: 0 px de desborde en 360/390/768/1280 en
+inicio, 404 y privacidad; `og-image.png` carga en 1200×630; `site.webmanifest` válido (2 iconos);
+`noindex` confirmado en la 404.
+
+**No verificado:** la Rich Results Test de Google (exige URL pública desplegada); Lighthouse
+≥95 formal (queda para FASE 7, cuando el sitio esté más cerca de producción).
