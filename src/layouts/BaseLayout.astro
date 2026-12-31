@@ -27,6 +27,7 @@ const professionalServiceLd = {
 	name: "Sebastian Jimenez — Desarrollo digital",
 	url: Astro.site?.toString(),
 	description: "Desarrollo de software, productos digitales y experiencias web a medida.",
+	address: { "@type": "PostalAddress", addressLocality: "Medellín", addressRegion: "Antioquia", addressCountry: "CO" },
 	areaServed: "CO",
 	provider: { "@type": "Person", name: "Sebastian Jimenez" },
 };
@@ -71,6 +72,7 @@ const websiteLd = {
 		<script type="application/ld+json" set:html={JSON.stringify(professionalServiceLd)} />
 		<script type="application/ld+json" set:html={JSON.stringify(websiteLd)} />
 
+		<link rel="alternate" type="application/rss+xml" title="Blog — Sebastian Jimenez" href="/blog/rss.xml" />
 		<link rel="preload" as="font" type="font/woff2" href="/fonts/manrope-variable.woff2" crossorigin />
 	</head>
 	<body>

@@ -1,6 +1,12 @@
 import type { APIRoute } from "astro";
+import { servicios } from "../data/services";
 
-const paginas = ["/", "/privacidad"];
+const paginas = [
+	"/",
+	"/privacidad",
+	"/blog",
+	...servicios.map(s => `/servicios/${s.slug}`),
+];
 
 export const GET: APIRoute = ({ site }) => {
 	const base = site?.toString().replace(/\/$/, "") ?? "https://sebastiandev.pro";

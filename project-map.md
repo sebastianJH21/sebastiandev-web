@@ -81,18 +81,18 @@ a la FASE 1.
 
 ## FASE 4 — SEO (`modulo/seo`)
 
-- [x] F4.1 Estrategia en `docs/seo.md` — **esperando aprobación del usuario** antes de F4.6/F4.7/F4.8.
+- [x] F4.1 Estrategia en `docs/seo.md` — **aprobada con ajustes** (msg. 475).
 - [x] F4.2 Metadatos únicos, canónica, Open Graph, Twitter Card (imagen propia 1200×630).
-- [x] F4.3 JSON-LD (`Person`, `ProfessionalService`, `WebSite`) en todas las páginas.
+- [x] F4.3 JSON-LD (`Person`, `ProfessionalService`, `WebSite`, `Service`, `BreadcrumbList`).
 - [x] F4.4 `sitemap.xml`, `robots.txt`, favicon/iconos/manifiesto, 404 propia (`noindex`).
 - [x] F4.5 Core Web Vitals móvil medidos: LCP ~1.8-2.3s, CLS 0.00 (detalle en `specs/seo.md`).
-- [ ] F4.6 Páginas de servicio — **bloqueada**, pendiente de aprobación de `docs/seo.md`.
-- [ ] F4.7 Páginas de casos de estudio — **bloqueada**, pendiente de aprobación + autorización de
-  contenido (AgenderCMS sin enlace aún; proyectos de empresa sin página de detalle).
-- [ ] F4.8 Estructura de blog/recursos — **bloqueada**, pendiente de aprobación.
+- [x] F4.6 4 páginas de servicio (`/servicios/<slug>`), SEO local Medellín/Antioquia/Colombia.
+- [ ] F4.7 Casos de estudio — AgenderCMS sin página (solo tarjeta, enlace cuando el usuario lo
+  indique); Dashboard de visitas y ColmedStatus sin página ni enlace (regla vigente).
+- [x] F4.8 Estructura de blog preparada (listado, categorías, RSS) sin artículos.
 - [x] F4.10 Política de privacidad (`src/pages/privacidad.astro`), enlazada desde el pie.
 - [ ] F4.9 Verificación Search Console/Bing — diferida a FASE 6 (necesita sitio desplegado).
-- [ ] F4.11 Checklist final — se cierra cuando F4.6-F4.8 se resuelvan.
+- [ ] F4.11 Checklist final — pendiente del cierre completo de FASE 4.
 
 ## FASE 5 — Formulario de contacto funcionando (`modulo/contacto-api`)
 

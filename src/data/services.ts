@@ -1,4 +1,5 @@
 export interface Servicio {
+	slug: string;
 	numero: string;
 	titulo: string;
 	descripcion: string;
@@ -14,24 +15,28 @@ export const serviciosHeading = {
 
 export const servicios: Servicio[] = [
 	{
+		slug: "sitios-web",
 		numero: "01 / WEB",
 		titulo: "Experiencias web",
 		descripcion:
 			"Sitios corporativos y landing pages que presentan tu negocio con claridad, personalidad y una experiencia pensada para convertir visitas en conversaciones.",
 	},
 	{
+		slug: "aplicaciones-a-medida",
 		numero: "02 / SOFTWARE",
 		titulo: "Aplicaciones a medida",
 		descripcion:
 			"Plataformas, paneles administrativos y sistemas internos para digitalizar procesos, centralizar información y darle más control a tu operación.",
 	},
 	{
+		slug: "tiendas-en-linea",
 		numero: "03 / COMMERCE",
 		titulo: "E-commerce y gestión",
 		descripcion:
 			"Tiendas online y herramientas de inventario, ventas y administración para que tu negocio pueda operar y vender en digital.",
 	},
 	{
+		slug: "infraestructura",
 		numero: "04 / INFRA",
 		titulo: "Infraestructura y despliegue",
 		descripcion:

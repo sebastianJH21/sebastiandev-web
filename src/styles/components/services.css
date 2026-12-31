@@ -9,6 +9,7 @@
 .service-number { color: #70687c; font: 1rem var(--mono); }
 .service-card h3 { margin: 0 0 1.2rem; font-size: 2.1rem; font-weight: 600; letter-spacing: -.05em; }
 .service-card p { max-width: 43rem; margin: 0; color: var(--muted); font-size: 1.2rem; line-height: 1.8; }
+.service-link { position: relative; z-index: 1; display: inline-flex; margin-top: 1.8rem; }
 
 @media (max-width: 700px) {
   .service-grid { grid-template-columns: 1fr; }

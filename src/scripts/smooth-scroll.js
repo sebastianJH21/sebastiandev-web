@@ -1,6 +1,7 @@
-document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+document.querySelectorAll('a[href^="#"], a[href^="/#"]').forEach(anchor => {
   anchor.addEventListener('click', event => {
-    const target = document.querySelector(anchor.getAttribute('href'));
+    const hash = anchor.getAttribute('href').split('#')[1];
+    const target = hash ? document.getElementById(hash) : null;
     if (target) {
       event.preventDefault();
       target.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });

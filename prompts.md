@@ -96,3 +96,25 @@ detectado durante la FASE 1); empieza a registrar desde aquí en adelante.
 > crees páginas de servicio, casos de estudio ni blog hasta que yo apruebe la lista de
 > docs/seo.md. Los proyectos de empresa no se publican con detalle. Cuando tengas la estrategia
 > lista, detente y envíamela para aprobarla. Reporte final por punto.
+
+## 2026-12-31 — Mensaje 475 (Telegram)
+
+> Aprobado docs/seo.md con ajustes. Lee docs/hechos-verificados.md: es la ÚNICA fuente permitida
+> para afirmaciones sobre experiencia, tecnologías y servicios; respeta su lista "NO publicar".
+> 1. Crea las 4 páginas de servicio propuestas. Texto original y útil, redactado solo con esos
+>    hechos. No inventes años de experiencia, clientes, plazos, precios ni plataformas. Lo que
+>    necesite mi confirmación va en specs/ como "por confirmar" y no se publica como hecho. Cada
+>    página: h1 propio, secciones h2, qué incluye, cómo se trabaja (proceso real del sitio),
+>    preguntas frecuentes SOLO si son reales y visibles, llamada a la acción a #contacto,
+>    enlazado interno y JSON-LD Service/BreadcrumbList validado.
+> 2. SEO local: usa Medellín, Antioquia, Colombia en título, descripción, h1 donde sea natural y
+>    en el JSON-LD (areaServed / address con ciudad, sin dirección exacta). Sin repetir la
+>    palabra de forma forzada.
+> 3. AgenderCMS: sin página de caso de estudio; solo tarjeta con enlace a agendercms.com cuando
+>    yo lo indique. Dashboard de visitas y ColmedStatus: sin páginas.
+> 4. Prepara la estructura de blog (listado, categorías, RSS) sin artículos; no generes
+>    contenido de relleno.
+> 5. Actualiza sitemap y navegación. Mide de nuevo Core Web Vitals y desbordes a
+>    360/390/768/1280 px.
+> Sigue tu ciclo SDD. Detente antes de fusionar. Levanta el local por el túnel para que revise
+> los textos. Reporte final por punto.

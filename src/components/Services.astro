@@ -23,6 +23,7 @@ const delays = ["", "reveal-delay-1", "reveal-delay-1", "reveal-delay-2"];
 					<article class={`service-card reveal ${delays[i] ?? ""}`.trim()}>
 						<div class="service-top"><span class="service-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" set:html={iconos[i] ?? iconos[iconos.length - 1]} /></span><span class="service-number">{servicio.numero}</span></div>
 						<h3>{servicio.titulo}</h3><p>{servicio.descripcion}</p>
+							<a class="text-link service-link" href={`/servicios/${servicio.slug}`}>Ver servicio →</a>
 					</article>
 				))}
 			</div>

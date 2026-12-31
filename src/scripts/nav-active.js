@@ -1,6 +1,6 @@
 const navLinks = [...document.querySelectorAll('#navLinks a:not(.nav-cta)')];
 const sections = navLinks
-  .map(link => ({ link, section: document.querySelector(link.getAttribute('href')) }))
+  .map(link => ({ link, section: document.querySelector(`#${link.getAttribute('href').split('#')[1]}`) }))
   .filter(item => item.section);
 
 const setActive = activeLink => {

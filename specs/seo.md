@@ -116,3 +116,60 @@ inicio, 404 y privacidad; `og-image.png` carga en 1200×630; `site.webmanifest` 
 
 **No verificado:** la Rich Results Test de Google (exige URL pública desplegada); Lighthouse
 ≥95 formal (queda para FASE 7, cuando el sitio esté más cerca de producción).
+
+## F4.6-F4.8 — Páginas de servicio, AgenderCMS y blog (aprobado con ajustes, msg. 475)
+
+Fuente única de hechos: `docs/hechos-verificados.md`. Todo lo que no esté ahí se omite o se
+marca "por confirmar" abajo — no se publica como hecho.
+
+### F4.6 — 4 páginas de servicio (`src/pages/servicios/[slug].astro`, datos en
+`src/data/service-pages.ts`)
+
+Por cada servicio de `src/data/services.ts`: `h1` propio, intro, "qué incluye" (tecnologías
+reales de `hechos-verificados.md`), sección "cómo se trabaja" (reutiliza `src/data/process.ts`,
+no se duplica contenido), CTA a `/#contacto`, JSON-LD `Service` + `BreadcrumbList` por página.
+SEO local: Medellín, Antioquia, Colombia en title/description/h1 (natural, sin forzar) y en
+`areaServed`/`provider.address` del JSON-LD (ciudad, sin dirección exacta).
+
+**Por confirmar (no se publica):**
+- Cómo presentar el trabajo en flujos de desarrollo asistidos por IA (ya marcado así en
+  `hechos-verificados.md`) — no aparece en ninguna página de servicio todavía.
+- Sin preguntas frecuentes: no hay ninguna real y visible en el sitio hoy. Si el usuario entrega
+  preguntas reales, se añaden después (y entonces sí `FAQPage`).
+
+Criterio de aceptación: cada página compila, su `h1` y JSON-LD mencionan solo hechos de
+`docs/hechos-verificados.md`, sin cifras/plataformas/clientes inventados. Verificación: lectura
+cruzada contra `hechos-verificados.md` punto por punto, JSON-LD parseado y validado
+estructuralmente, 0px de desborde en 360/390/768/1280.
+
+### F4.7 — AgenderCMS
+
+Sin página de caso de estudio (ya era así). Tarjeta de inicio sin cambios: `enlace: null` se
+mantiene — el usuario indicará cuándo añadir `https://agendercms.com`. Dashboard de visitas y
+ColmedStatus: sin página, sin enlace (regla de FASE 2 vigente, reforzada por
+`hechos-verificados.md`).
+
+### F4.8 — Estructura de blog (sin artículos)
+
+Content collection vacía (`src/content.config.ts`, Astro Content Layer, sin dependencia nueva):
+`title`, `description`, `pubDate`, `categoria` opcional. `src/pages/blog/index.astro` (estado
+vacío), `src/pages/blog/[categoria]/index.astro` (rutas generadas desde las categorías reales de
+la colección — con 0 artículos, genera 0 páginas; no se inventan categorías), `src/pages/blog/
+rss.xml.ts` (feed RSS 2.0 válido, canal sin `<item>`). Nada de texto de relleno.
+
+### Navegación y enlazado interno
+
+`Header.astro`/`Footer.astro`: los enlaces de ancla (`#servicios`, `#contacto`, etc.) pasan a
+`/#servicios`, `/#contacto` (ruta absoluta) para que funcionen igual desde una página interior que
+desde el inicio, sin JS adicional. Cada tarjeta de `Services.astro` enlaza a su página de
+servicio. Cada página de servicio enlaza de vuelta a `/#contacto` y a `/servicios` (las otras 3).
+
+### Sitemap
+
+`src/pages/sitemap.xml.ts`: añade las 4 rutas de servicio y `/blog`. No añade rutas de categoría
+(0 generadas hoy) ni `/blog/rss.xml` (no es una página para indexar).
+
+### Re-medición (tras implementar)
+
+Core Web Vitals móvil y 0px de desborde en 360/390/768/1280, repetidos sobre el build final con
+las páginas nuevas — ver sección de abajo.
