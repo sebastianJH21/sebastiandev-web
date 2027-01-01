@@ -23,18 +23,20 @@ Fuente: CV de Sebastian Jimenez, entregado por él el 2026-12-31, y sus indicaci
 - Para decir "X años" calcula desde noviembre de 2023 con la fecha actual en la compilación, o usa "desde 2023". No inventar cifras mayores.
 
 ## Tipos de solución que ha construido (usar como ejemplos genéricos, sin nombres de cliente ni de empresa)
-- Sistemas de citas y agendas con automatización de reuniones (inmobiliaria).
+- Sistemas de citas y agendas con automatización de reuniones.
 - Plataformas de gestión de solicitudes y seguimiento (tickets), con control de estados y asignación de tareas.
 - Plataformas web administrables con plantillas, blog, agenda, citas y pacientes (AgenderCMS, producto propio en producción para profesionales de psicología).
 
 ## Servicios del sitio y respaldo en el CV
 - Sitios web y experiencias web: Astro para sitios de contenido, Laravel cuando el sitio necesita panel administrable; HTML, CSS, JavaScript, React, Vue.js; CMS propio.
 - Aplicaciones a medida y paneles administrativos: PHP/Laravel, Python/Django, Node.js, Java/Spring Boot, bases de datos MySQL y SQL Server, API REST, automatización y reportes.
-- Tiendas en línea y gestión: respaldado por experiencia en inventarios, productos, precios y ventas. No afirmar plataformas concretas de e-commerce (WooCommerce, etc.) salvo que ya figuren en el sitio actual y el usuario las confirme.
 - Infraestructura y despliegue: servidores Linux en AWS, Apache, Nginx, PHP-FPM, Node.js, despliegues y diagnóstico.
+- Tiendas en línea: servicio retirado del sitio por ahora (decisión del usuario, 2027-01-01); no se ofrece hasta tener un caso real con pagos integrados.
 
 ## NO publicar
-- Nombre de la empresa donde trabaja actualmente, su cargo en ella ni detalle de sus proyectos internos. Los sistemas de tickets, Dashboard de visitas y ColmedStatus pertenecen a ese ámbito: nada de detalle, enlaces ni capturas con datos de la empresa.
+- Nombre de la empresa donde trabaja actualmente, su cargo en ella ni detalle de sus proyectos internos. La plataforma de gestión de tickets y tareas y el Dashboard de visitas pertenecen a ese ámbito: nada de detalle, enlaces, repositorios ni capturas con datos reales de la empresa.
+- Experiencia en tiendas en línea, ventas o pasarelas de pago: no figura en el CV; no se afirma (servicio retirado).
+- Dashboard de visitas (entorno empresarial): el único dato que se afirma es que procesa/visualiza millones de registros (confirmado por el usuario, 2027-01-01); sin nombre de empresa, cliente ni otra cifra.
 - Teléfono, correo, dirección, foto o datos personales del CV, salvo que el usuario los entregue explícitamente para el sitio (pendientes del usuario).
 - Formación académica y cursos (no se publican por ahora).
 - Cifras de clientes, precios, plazos, certificaciones o premios: no figuran en el CV; no inventarlos.

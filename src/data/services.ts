@@ -32,16 +32,8 @@ export const servicios: Servicio[] = [
 		icono: `<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h3M8 15h8M8 18h5"/>`,
 	},
 	{
-		slug: "tiendas-en-linea",
-		numero: "03 / COMMERCE",
-		titulo: "E-commerce y gestión",
-		descripcion:
-			"Tiendas online y herramientas de inventario, ventas y administración para que tu negocio pueda operar y vender en digital.",
-		icono: `<path d="M3 5h18l-2 14H5L3 5Z"/><path d="M3 5 2 3M8 9h8M9 13h6"/><circle cx="9" cy="21" r="1"/><circle cx="17" cy="21" r="1"/>`,
-	},
-	{
 		slug: "infraestructura",
-		numero: "04 / INFRA",
+		numero: "03 / INFRA",
 		titulo: "Infraestructura y despliegue",
 		descripcion:
 			"Configuro servidores, publico tus aplicaciones y resuelvo los problemas que aparecen en producción, para que lo que construiste funcione de verdad cuando el cliente lo necesita.",

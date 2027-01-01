@@ -174,3 +174,46 @@ detectado durante la FASE 1); empieza a registrar desde aquí en adelante.
 > 7. Revisa también el resto del sitio (inicio, tarjetas, metadatos y JSON-LD) y quita lo que
 >    contradiga estas decisiones. Rastreo de enlaces, desbordes a 390 y 1280 px. Reporte final por
 >    punto.
+
+## 2027-01-01 — Mensaje 493 (Telegram)
+
+> Aprobado el reporte anterior (df932d0). Siguiente ronda en la misma rama modulo/seo. Sigue tu
+> ciclo SDD y la regla de Criterio de producto (recorrido de clics, descubribilidad, estados
+> vacíos, impacto cruzado).
+> 1. Tiendas en línea: retira el servicio por ahora (no lo ofrezco hasta tener un caso real con
+>    pagos integrados). Quita la página /servicios/tiendas-en-linea, la tarjeta del inicio y de
+>    "otros servicios", la entrada del hub y del sitemap, y las menciones en CLAUDE.md,
+>    docs/seo.md, docs/hechos-verificados.md y specs. Quedan 3 servicios: Sitios web, Aplicaciones
+>    a medida e Infraestructura. Ajusta los grids del inicio, del hub y de "otros servicios" a 3
+>    (y a 2 en "otros") sin huecos ni desbordes. Anótalo en docs/seo.md como "fuera de alcance por
+>    ahora; se añade cuando haya un caso real".
+> 2. Proyectos del inicio: 3 tarjetas. AgenderCMS: sin enlace por ahora, descripción de lo que
+>    resuelve, sin inventar cifras. "Plataforma de gestión de tickets y tareas" y "Dashboard de
+>    visitas con millones de registros": redacta cada una de forma conceptual (qué problema
+>    resuelve, qué aporta), con el contexto "desarrollado en un entorno empresarial en Colombia".
+>    NO nombres la empresa, clientes, repositorios ni datos internos. Usa solo cifras de
+>    docs/hechos-verificados.md ("millones de filas" está confirmado por mí para el dashboard).
+>    Las dos de entorno empresarial llevarán imagen con datos ficticios que entregaré yo. Deja el
+>    campo de imagen preparado, con espacio reservado que no rompa el diseño ni cause
+>    desplazamiento (CLS 0); sin imagen, la tarjeta se ve bien. Toda tarjeta de proyecto que lleve
+>    a otra página sigue la regla de tarjeta completa clicable; las que no tienen enlace no deben
+>    parecer enlaces.
+> 3. "Sobre mí" (About.astro), tecnologías: quita WooCommerce (depende del servicio retirado) y
+>    añade Astro. WordPress, Joomla y Next.js no figuran en mi CV: déjalos marcados "por
+>    confirmar" en specs y no cambies su estado hasta que yo te lo indique.
+> 4. Actualiza docs/hechos-verificados.md: los proyectos de práctica del CV (parqueadero, almacén
+>    de misceláneas, inmobiliaria) no se publican; no se nombra la empresa; no se afirma
+>    experiencia en tiendas en línea, ventas ni pasarelas de pago; sí se usan Astro y Laravel; C#
+>    no se menciona.
+> 5. Añade a project-map.md, en "Pendientes del usuario": imágenes saneadas (datos ficticios, sin
+>    nombres de clientes, logos ni cifras reales) de la plataforma de tickets y del dashboard de
+>    visitas; correo de contacto real; redes; enlace de AgenderCMS; decisión sobre
+>    WordPress/Joomla/Next.js.
+> 6. Revisa el resto del sitio (inicio, metadatos, JSON-LD, sitemap, hub, menú y pie) y quita
+>    cualquier contradicción con estas decisiones y con los ajustes de tono ya hechos. No
+>    reescribas lo que ya está aprobado.
+> 7. Verificación: rastreo de enlaces (0 rotos, 0 huérfanas, sin secciones vacías enlazadas),
+>    desbordes a 360/390/768/1280 px, CLS 0.00 y Core Web Vitals sin regresión. Indica el
+>    recorrido de clics desde el inicio hasta cada servicio.
+> Levanta el local por el túnel para que revise. No fusiones hasta que yo confirme. Reporte final
+> por punto, con la lista de lo que queda pendiente de mí.

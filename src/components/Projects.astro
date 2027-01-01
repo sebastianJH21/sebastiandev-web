@@ -5,7 +5,7 @@ import { proyectos, proyectosHeading } from "../data/projects";
 const visuales = [
 	`<div class="mock-window"><div class="mock-bar"><i></i><i></i><i></i></div><div class="cms-ui"><div class="cms-side"><div class="cms-logo"></div><div class="cms-line active"></div><div class="cms-line"></div><div class="cms-line"></div><div class="cms-line"></div><div class="cms-line"></div></div><div class="cms-main"><div class="cms-title"></div><div class="cms-sub"></div><div class="cms-tiles"><div class="cms-tile"></div><div class="cms-tile"></div></div><div class="cms-chart"></div></div></div></div>`,
 	`<div class="visits-screen"><div class="visits-head"><b></b><span></span></div><div class="visits-kpis"><div><i></i><strong></strong></div><div><i></i><strong></strong></div><div><i></i><strong></strong></div></div><div class="visits-table"><div></div><div></div><div></div><div></div><div></div></div></div>`,
-	`<div class="simulator-screen"><div class="sim-top"><span>COLMEDSTATUS / SIMULATOR</span><span>v3.9</span></div><div class="sim-title">Status overview</div><span class="sim-status">● SYSTEM OPERATIONAL</span><div class="sim-chart"><svg viewBox="0 0 300 100" preserveAspectRatio="none"><path d="M0 76 C25 70 35 28 58 49 S90 73 112 44 S148 22 170 47 S207 57 225 26 S263 51 300 10" fill="none" stroke="#c3a9ff" stroke-width="2"/><path d="M0 76 C25 70 35 28 58 49 S90 73 112 44 S148 22 170 47 S207 57 225 26 S263 51 300 10 L300 100 L0 100Z" fill="url(#fade)" opacity=".28"/><defs><linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#bda0ff"/><stop offset="1" stop-color="#bda0ff" stop-opacity="0"/></linearGradient></defs></svg></div><div class="sim-bottom"><div></div><div></div></div></div>`,
+	`<div class="simulator-screen"><div class="sim-top"><span>TICKETS / PANEL</span><span>v3.9</span></div><div class="sim-title">Resumen de solicitudes</div><span class="sim-status">● SYSTEM OPERATIONAL</span><div class="sim-chart"><svg viewBox="0 0 300 100" preserveAspectRatio="none"><path d="M0 76 C25 70 35 28 58 49 S90 73 112 44 S148 22 170 47 S207 57 225 26 S263 51 300 10" fill="none" stroke="#c3a9ff" stroke-width="2"/><path d="M0 76 C25 70 35 28 58 49 S90 73 112 44 S148 22 170 47 S207 57 225 26 S263 51 300 10 L300 100 L0 100Z" fill="url(#fade)" opacity=".28"/><defs><linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#bda0ff"/><stop offset="1" stop-color="#bda0ff" stop-opacity="0"/></linearGradient></defs></svg></div><div class="sim-bottom"><div></div><div></div></div></div>`,
 ];
 ---
 
@@ -29,7 +29,11 @@ const visuales = [
 							<h3>{proyecto.titulo}</h3>
 							<p>{proyecto.descripcion}</p>
 							<div class="project-tags">{proyecto.tags.map((tag) => <span>{tag}</span>)}</div>
-							<a class="project-open" href={proyecto.enlace ?? "#contacto"}>Hablemos de un proyecto similar <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+							{proyecto.enlace ? (
+								<a class="project-open project-open--full" href={proyecto.enlace} aria-label={`Ver proyecto: ${proyecto.titulo}`}>Ver proyecto <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+							) : (
+								<a class="project-open" href="#contacto">Hablemos de un proyecto similar <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+							)}
 						</div>
 						<span class="project-index">{proyecto.indice}</span>
 					</article>

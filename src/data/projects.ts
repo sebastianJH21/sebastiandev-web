@@ -12,8 +12,9 @@ export interface Proyecto {
 
 /**
  * AgenderCMS: producto propio, sin enlace porque aún no está publicado (se añade cuando lo esté).
- * Dashboard de visitas y ColmedStatus: proyectos de la empresa donde trabaja el usuario; no se
- * pueden publicar con enlace. Cuando el usuario entregue material, solo será imagen, nunca enlace.
+ * Dashboard de visitas y la plataforma de tickets: proyectos de la empresa donde trabaja el
+ * usuario; no se pueden publicar con enlace, nombre de empresa ni detalle interno. Cuando el
+ * usuario entregue material, solo será imagen (datos ficticios), nunca enlace.
  */
 
 export const proyectosHeading = {
@@ -40,18 +41,18 @@ export const proyectos: Proyecto[] = [
 		kicker: "Interfaz · Dashboard",
 		titulo: "Dashboard de visitas",
 		descripcion:
-			"Rediseño de la experiencia de un panel de seguimiento, con una interfaz más clara, jerarquía visual consistente y una presentación de datos enfocada en facilitar el trabajo diario.",
-		tags: ["UI / UX", "Dashboard", "Rediseño", "Web"],
+			"Panel que organiza y visualiza millones de registros de forma clara, desarrollado en un entorno empresarial en Colombia, para que el equipo encuentre lo que necesita sin fricción.",
+		tags: ["Dashboard", "Datos a gran escala", "UI / UX", "Entorno empresarial"],
 		enlace: null,
 		imagen: null,
 	},
 	{
 		indice: "03 — 03",
-		kicker: "Aplicación web · Simulación",
-		titulo: "ColmedStatus",
+		kicker: "Aplicación web · Gestión",
+		titulo: "Plataforma de gestión de tickets y tareas",
 		descripcion:
-			"Simulador web con interfaz React, compilación con Vite y un servicio Node.js que expone la API para consultar información y alimentar la experiencia.",
-		tags: ["React", "Vite", "Node.js", "API"],
+			"Plataforma para gestionar solicitudes y tareas con control de estados y asignación, desarrollada en un entorno empresarial en Colombia, para que el equipo sepa en todo momento en qué va cada caso.",
+		tags: ["Gestión de solicitudes", "Control de estados", "Asignación de tareas", "Entorno empresarial"],
 		enlace: null,
 		imagen: null,
 	},

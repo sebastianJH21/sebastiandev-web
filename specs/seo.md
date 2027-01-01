@@ -252,3 +252,58 @@ gana la mención a Astro como tecnología que usa.
 
 Verificación: rastreo de enlaces internos (0 rotos), desbordes a 390/1280 px, lectura cruzada de
 cada texto nuevo contra `docs/hechos-verificados.md`.
+
+## Retiro de tiendas en línea y reescritura de proyectos (msg. 493, misma rama modulo/seo)
+
+Aprobado el reporte del msg. 490 (commit `df932d0`). Criterio de producto aplica: recorrido de
+clics, descubribilidad, estados vacíos, impacto cruzado.
+
+1. **Retirar tiendas en línea**: quitar el objeto `tiendas-en-linea` de `services.ts` y
+   `service-pages.ts` (la ruta `/servicios/tiendas-en-linea` se genera desde `servicios`, así que
+   desaparece sola; el `sitemap.xml` también, porque se genera desde el mismo arreglo — confirmado
+   leyendo `src/pages/sitemap.xml.ts`). Quitar la mención en `CLAUDE.md` (línea de ejemplo de la
+   FASE 4) y en `docs/seo.md` (palabra clave, página propuesta); anotar en `docs/seo.md` "fuera de
+   alcance por ahora; se añade cuando haya un caso real". Quitar el bloque de `hechos-verificados.md`
+   sobre tiendas en línea. Renumerar `numero` de `infraestructura` a `03 / INFRA`. Ajustar
+   `.service-grid` (inicio) a 3 columnas (900px → 2, 700px → 1) y `.otros-grid` a 2 columnas por
+   defecto (700px → 1; ya no hace falta el paso intermedio de 3). El hub (`/servicios`) no existe
+   todavía (confirmado, no hay `index.astro` en esa carpeta): no hay nada que editar ahí, queda
+   anotado para cuando se construya. Criterio: 0 menciones a `tiendas-en-linea` fuera del historial
+   (`prompts.md`, entradas pasadas de `project-map.md`/`specs/seo.md`, que no se reescriben por ser
+   registro histórico), build genera 7 páginas, grids sin huecos ni desbordes en 360/390/768/1280.
+2. **Proyectos del inicio**: AgenderCMS sin cambios de fondo (ya sin cifras). Renombrar el proyecto
+   "ColmedStatus" (nombre interno, no debía publicarse) a "Plataforma de gestión de tickets y
+   tareas", descripción conceptual con contexto "entorno empresarial en Colombia", sin nombre de
+   empresa/cliente/repositorio. "Dashboard de visitas": descripción con el hecho confirmado
+   "millones de registros", mismo contexto conceptual. Quitar la etiqueta "COLMEDSTATUS /
+   SIMULATOR" de la maqueta CSS en `Projects.astro` (quedaba visible en el HTML). Campo `imagen`:
+   ya existe en `Proyecto`; se añade `object-fit: cover` + tamaño fijo del contenedor (ya fijo por
+   `min-height`) para que, cuando llegue una imagen real, no haya salto de layout (CLS 0). Tarjetas
+   sin `enlace` (las 3, hoy) no deben parecer enlace a otra página: se mantiene el CTA explícito
+   "Hablemos de un proyecto similar" hacia `#contacto` (no es un enlace al proyecto, es invitación a
+   contacto, ya honesto). Se añade el patrón de tarjeta-completa-clicable condicionado a
+   `proyecto.enlace` (hoy inactivo porque las 3 son `null`, listo para cuando haya un enlace real).
+   Criterio: 0 ocurrencias de "ColmedStatus"/"COLMEDSTATUS" en el HTML generado; 0 cifras no
+   verificadas; CLS 0.00 medido.
+3. **About.astro**: quitar la píldora "WooCommerce" (dependía del servicio retirado). "Astro" ya
+   se había añadido en la ronda anterior. WordPress, Joomla y Next.js no se tocan (no están en el
+   CV); se marcan "por confirmar" aquí en `specs/seo.md`, no se cambia su estado en el sitio hasta
+   que el usuario lo indique.
+4. **`docs/hechos-verificados.md`**: quitar el paréntesis "(inmobiliaria)" del ejemplo de
+   agendas/citas (proyecto de práctica, no se publica el contexto); añadir bajo "NO publicar" que
+   no se afirma experiencia en tiendas en línea, ventas ni pasarelas de pago (servicio retirado);
+   añadir el hecho confirmado "Dashboard de visitas (entorno empresarial): procesa/visualiza
+   millones de registros (confirmado por el usuario 2027-01-01), sin nombre de empresa ni cifra
+   adicional". C# y la sección de tiendas en línea ya habían salido en la ronda anterior/este mismo
+   cambio.
+5. **`project-map.md` → "Pendientes del usuario"**: añadir imágenes saneadas de la plataforma de
+   tickets y del dashboard (datos ficticios, sin nombres/logos/cifras reales), correo real, redes,
+   enlace de AgenderCMS, decisión sobre WordPress/Joomla/Next.js.
+6. **Resto del sitio**: revisar inicio, metadatos, JSON-LD, sitemap, hub (no existe), menú y pie
+   por contradicciones con esto y con el tono de la ronda anterior; no se reescribe lo ya aprobado
+   (descripciones de sitios-web/aplicaciones-a-medida/infraestructura quedan como están).
+7. **Verificación**: rastreo de enlaces (0 rotos, 0 huérfanos, sin secciones vacías enlazadas),
+   desbordes a 360/390/768/1280, CLS 0.00, recorrido de clics desde el inicio a cada servicio.
+
+No se fusiona a `develop` hasta confirmación del usuario (igual que las rondas anteriores de esta
+rama); se levanta el servidor local para que lo revise por el túnel ya configurado.

@@ -30,11 +30,11 @@ servicio) y en los servicios/tecnologías reales ya publicados en el sitio
 ## Público objetivo
 
 Negocios y profesionales independientes en Colombia y, en segundo lugar, el resto de
-Latinoamérica hispanohablante, que necesitan un sitio web, una aplicación a medida, una tienda en
-línea o ayuda con su infraestructura/servidor, y buscan a alguien que se involucre del problema a
-la solución (no solo "me entregan código"). No es un público masivo de consumo: son quienes toman
-la decisión de contratar un desarrollo (dueños de negocio, gerentes, u otros desarrolladores/
-agencias que subcontratan).
+Latinoamérica hispanohablante, que necesitan un sitio web, una aplicación a medida o ayuda con su
+infraestructura/servidor, y buscan a alguien que se involucre del problema a la solución (no solo
+"me entregan código"). No es un público masivo de consumo: son quienes toman la decisión de
+contratar un desarrollo (dueños de negocio, gerentes, u otros desarrolladores/agencias que
+subcontratan).
 
 ## Intención de búsqueda
 
@@ -53,8 +53,11 @@ abajo, pendiente de tu aprobación).
 | desarrollo de software a medida | transaccional | Inicio | `/servicios/aplicaciones-a-medida` |
 | desarrollo de aplicaciones web a medida | transaccional | Inicio | `/servicios/aplicaciones-a-medida` |
 | diseño y desarrollo de páginas web | transaccional | Inicio | `/servicios/sitios-web` |
-| desarrollo de tienda online / e-commerce | transaccional | Inicio | `/servicios/tiendas-en-linea` |
 | administración de servidores / despliegue de aplicaciones | transaccional | Inicio | `/servicios/infraestructura` |
+
+Tiendas en línea / e-commerce queda **fuera de alcance por ahora** (retirado, msg. 493): no se
+ofrece como servicio hasta tener un caso real con pagos integrados; se añade esta palabra clave y
+su página cuando eso ocurra.
 
 ## Palabras clave — secundarias (informacionales / long-tail, por tecnología real)
 
@@ -76,8 +79,7 @@ Una por cada servicio ya publicado en `src/data/services.ts`, para no inventar o
 
 1. `/servicios/sitios-web` — Experiencias web (sitios corporativos y landing pages).
 2. `/servicios/aplicaciones-a-medida` — Aplicaciones a medida (plataformas, paneles, sistemas internos).
-3. `/servicios/tiendas-en-linea` — E-commerce y gestión.
-4. `/servicios/infraestructura` — Infraestructura y despliegue.
+3. `/servicios/infraestructura` — Infraestructura y despliegue.
 
 Cada una con su propio `h1`, texto original (no un refrito de la landing), preguntas frecuentes
 reales si las hay, y llamada a la acción hacia `#contacto`.
@@ -89,9 +91,10 @@ Basado en `src/data/projects.ts` (FASE 2), con la regla ya vigente de esa fase:
 1. **AgenderCMS** — único candidato real a caso de estudio con detalle (problema/solución/
    resultado), y solo cuando esté publicado y tengas el enlace real; hasta entonces, sin página
    propia (quedaría vacía o especulativa).
-2. **Dashboard de visitas** y **ColmedStatus** — son proyectos de la empresa donde trabajas; por
-   la regla ya acordada en FASE 2, no se publican con detalle ni enlace. **No propongo página de
-   caso de estudio para estos dos**, solo la tarjeta con imagen que ya está prevista en el inicio.
+2. **Dashboard de visitas** y **Plataforma de gestión de tickets y tareas** — son proyectos de la
+   empresa donde trabajas; por la regla ya acordada en FASE 2, no se publican con detalle ni
+   enlace. **No propongo página de caso de estudio para estos dos**, solo la tarjeta con imagen que
+   ya está prevista en el inicio.
 
 ## Verificación pendiente (no se puede cerrar sin ti)
 

@@ -114,6 +114,19 @@ a la FASE 1.
   `Header.astro`/`Footer.astro` ni de un hub (no existe). Hallazgo no corregido (fuera de
   alcance, reportado al usuario): `About.astro` lista WordPress, Joomla, WooCommerce y Next.js
   como habilidades, sin respaldo en `docs/hechos-verificados.md`.
+- [x] F4.14 Retiro del servicio "Tiendas en línea" (msg. 493): quitado de `services.ts`,
+  `service-pages.ts`, `CLAUDE.md` y `docs/seo.md` (anotado "fuera de alcance por ahora" ahí y en
+  `docs/hechos-verificados.md`); quedan 3 servicios, grids del inicio (3 cols) y "otros servicios"
+  (2 cols) ajustados. Proyectos del inicio reescritos: "ColmedStatus" renombrado a "Plataforma de
+  gestión de tickets y tareas" (se quitó también el texto "COLMEDSTATUS" de su maqueta CSS),
+  "Dashboard de visitas" con el hecho confirmado "millones de registros"; ambos conceptuales, sin
+  nombre de empresa. `About.astro`: quitada la píldora WooCommerce y la frase "experiencias de
+  e-commerce" (contradecía el retiro); WordPress/Joomla/Next.js sin tocar. `projects.css`: imagen
+  con `object-fit: cover` para CLS 0 cuando llegue una imagen real; patrón de tarjeta-completa-
+  clicable listo para cuando `proyecto.enlace` tenga un valor (hoy inactivo, las 3 son `null`) —
+  verificado: `astro check` 0 errores, `npm run build` 7 páginas, 0 enlaces rotos/huérfanos,
+  0 menciones a "tiendas-en-linea"/"ColmedStatus" en el HTML generado, CLS 0.00, sin desbordes a
+  360/390/768/1280.
 
 ## FASE 5 — Formulario de contacto funcionando (`modulo/contacto-api`)
 
@@ -137,8 +150,11 @@ a la FASE 1.
 - Correo de contacto real (reemplaza el marcador `TU_CORREO@DOMINIO.COM` en `src/data/site.ts`).
 - Redes sociales a mostrar (LinkedIn/GitHub/otras), si el usuario quiere incluirlas.
 - Enlace de AgenderCMS cuando el proyecto esté publicado (`src/data/projects.ts`).
-- Imágenes de los proyectos de empresa (Dashboard de visitas, ColmedStatus) — nunca enlace, solo
+- Imágenes saneadas (datos ficticios, sin nombres de clientes, logos ni cifras reales) de la
+  plataforma de gestión de tickets y tareas y del dashboard de visitas — nunca enlace, solo
   imagen cuando el usuario la entregue.
+- Decisión sobre WordPress, Joomla y Next.js en `About.astro`: no están en el CV, quedan "por
+  confirmar" en `specs/seo.md`; no se tocan hasta que el usuario lo indique.
 
 **Regla de despliegue (confirmada 2026-12-30):** no se despliega a producción (FASE 6) mientras
 el correo de contacto siga siendo el marcador `TU_CORREO@DOMINIO.COM`. Si se llega a ese punto sin

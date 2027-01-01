@@ -42,20 +42,6 @@ export const servicePages: ServicePageContent[] = [
 		],
 	},
 	{
-		slug: "tiendas-en-linea",
-		metaTitle: "Tiendas en línea y gestión de inventario — Medellín, Colombia",
-		metaDescription:
-			"Desarrollo de tiendas en línea y herramientas de gestión de inventario y ventas en Medellín, Colombia, a medida según cómo opera tu negocio.",
-		h1: "Tiendas en línea y gestión",
-		intro:
-			"Desarrollo tiendas en línea y herramientas de inventario, productos y ventas a medida, desde Medellín, Antioquia, Colombia, con clientes en el país y de forma remota en Latinoamérica. Cada tienda se construye según cómo opera tu negocio, no sobre una plantilla genérica.",
-		incluye: [
-			"Catálogo, inventario, precios y ventas integrados en una sola herramienta.",
-			"Backend a medida (PHP/Laravel, Python/Django o Node.js) y frontend con React o Vue.js.",
-			"Base de datos MySQL o SQL Server y reportes de ventas e inventario.",
-		],
-	},
-	{
 		slug: "infraestructura",
 		metaTitle: "Infraestructura y despliegue de aplicaciones — Medellín, Colombia",
 		metaDescription:

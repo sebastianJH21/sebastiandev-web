@@ -128,7 +128,7 @@ Técnico (todo medible en la compilación):
 - Favicon, iconos y manifiesto.
 
 Contenido y arquitectura (lo que realmente posiciona):
-- Páginas de servicio propias, una por servicio principal (por ejemplo desarrollo de aplicaciones a medida, sitios web, tiendas en línea, infraestructura), cada una con su `h1`, texto útil y original, preguntas frecuentes y llamada a la acción. Proponer la lista en `docs/seo.md` y esperar mi aprobación antes de crearlas.
+- Páginas de servicio propias, una por servicio principal (por ejemplo desarrollo de aplicaciones a medida, sitios web, infraestructura), cada una con su `h1`, texto útil y original, preguntas frecuentes y llamada a la acción. Proponer la lista en `docs/seo.md` y esperar mi aprobación antes de crearlas.
 - Páginas de casos de estudio (proyectos) con problema, solución y resultado, solo con información que yo autorice publicar.
 - Sección de blog o recursos preparada (estructura, listado, categorías y feed RSS), con el primer artículo solo si yo entrego el contenido. No generar artículos de relleno.
 - Enlazado interno claro entre inicio, servicios, casos y contacto.

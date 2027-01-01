@@ -5,6 +5,7 @@
 .project-card:nth-child(even) .project-visual { order: 2; }
 .project-card:nth-child(even) .project-info { order: 1; padding-left: 2.5rem; }
 .project-visual { position: relative; min-height: 32rem; display: grid; place-items: center; overflow: hidden; border-radius: 1.2rem; background: #181324; isolation: isolate; }
+.project-visual img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .project-visual::before { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(circle at 50% 40%, rgba(153,112,218,.28), transparent 57%), linear-gradient(145deg, #211a31, #0e0c13); }
 .project-info { display: flex; flex-direction: column; justify-content: center; padding: 2rem 3.5rem 2rem 1.2rem; }
 .project-kicker { display: flex; gap: 1.2rem; align-items: center; color: var(--purple); font: 1rem var(--mono); letter-spacing: .1em; text-transform: uppercase; }
@@ -14,9 +15,13 @@
 .project-tags { display: flex; flex-wrap: wrap; gap: .7rem; margin-top: 2.3rem; }
 .project-tags span { padding: .7rem 1rem; border: .1rem solid rgba(226,215,255,.12); border-radius: 9.9rem; color: #9b92a8; font: .9rem var(--mono); }
 .project-index { position: absolute; right: 2.5rem; bottom: 2.2rem; color: #827a90; font: 1rem var(--mono); }
-.project-open { display: inline-flex; align-items: center; gap: 1rem; margin-top: 2.6rem; color: var(--lavender); font-size: 1.1rem; font-weight: 700; }
+.project-open { position: static; display: inline-flex; align-items: center; gap: 1rem; margin-top: 2.6rem; color: var(--lavender); font-size: 1.1rem; font-weight: 700; }
 .project-open svg { transition: transform .25s; }
 .project-open:hover svg { transform: translate(.4rem, -.4rem); }
+.project-open--full::after { content: ""; position: absolute; inset: 0; z-index: 1; border-radius: inherit; }
+.project-open--full:focus-visible::after { outline: .2rem solid var(--lavender); outline-offset: -.2rem; border-radius: 2rem; }
+.project-card:has(.project-open--full) { cursor: pointer; }
+.project-card:has(.project-open--full):hover { border-color: rgba(189,160,255,.42); }
 
 /* Maquetas CSS de producto */
 .mock-window { width: 78%; height: 74%; overflow: hidden; border: .1rem solid rgba(231,220,255,.22); border-radius: .9rem; background: #f5f2f9; box-shadow: 0 2.5rem 6rem rgba(0,0,0,.45); transform: rotate(-4deg) perspective(700px) rotateY(8deg); transition: transform .6s cubic-bezier(.2,.8,.2,1); }
