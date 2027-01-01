@@ -139,3 +139,38 @@ detectado durante la FASE 1); empieza a registrar desde aquí en adelante.
 >    clicable en su totalidad y tiene indicador visible, en un solo componente reutilizable."
 > 4. Verifica con el rastreo de enlaces y mide el área clicable y el contraste. Indica el
 >    recorrido de clics. Reporte final por punto.
+
+## 2027-01-01 — Mensaje 490 (Telegram)
+
+> Ajustes de textos (misma rama modulo/seo), según mi revisión. Tu fuente de hechos sigue siendo
+> docs/hechos-verificados.md; actualízalo con estas decisiones mías (yo soy la fuente): quitar C#
+> de las tecnologías mencionadas; no mencionar ventas ni sistemas de parqueadero; añadir que uso
+> Astro y Laravel.
+> 1. Tono general en TODAS las páginas de servicio y en las tarjetas del inicio: escribe como un
+>    profesional senior que habla de resultados y de los problemas que resuelve para el cliente,
+>    no como una lista de herramientas. Evita nombres de tecnologías salvo donde aporten al
+>    cliente, y como mucho una frase corta, nunca viñetas con herramientas. No uses jerga
+>    operativa (Systemd, Composer, PHP-FPM, Bootstrap, etc.). Añade esta regla a CLAUDE.md del
+>    proyecto.
+> 2. Sitios web: enfoque conceptual (sitios rápidos, claros, pensados para que el visitante te
+>    contacte y para aparecer en buscadores; a medida, sin plantillas genéricas; puesta en
+>    producción). Quita Bootstrap y Tailwind. Una sola frase de tecnologías: Astro para sitios de
+>    contenido y Laravel cuando el sitio necesita un panel administrable.
+> 3. Aplicaciones a medida: quita C#, y quita toda mención a ventas, inventarios de ventas y
+>    sistemas de parqueadero. Habla de digitalizar procesos, paneles administrativos, centralizar
+>    información, automatización y reportes, de forma conceptual. Mantén solo ejemplos que yo no
+>    haya desmentido (agendas y citas, gestión de solicitudes con control de estados).
+> 4. Infraestructura: sin lista de tecnologías ni herramientas. Escríbelo con autoridad y en
+>    términos de lo que obtiene el cliente, usando solo hechos del archivo (configuración de
+>    servidores, publicación de aplicaciones, diagnóstico de problemas en producción). No inventes
+>    garantías, respaldos, monitoreo ni disponibilidad.
+> 5. La frase "desde Medellín, Antioquia, Colombia, con clientes en el país y de forma remota en
+>    Latinoamérica" sale de las páginas de servicio. Menciónala una sola vez, donde mejor encaje en
+>    el inicio (Sobre mí o el bloque principal). Conserva "Medellín" en los title y description y
+>    en el JSON-LD para el SEO local.
+> 6. Tiendas en línea: no la toques hasta que yo decida si el servicio se queda; avísame en tu
+>    reporte qué archivos y enlaces dependen de ella (tarjeta del inicio, hub, menú, pie, sitemap)
+>    para quitarla de una vez si decido eliminarla.
+> 7. Revisa también el resto del sitio (inicio, tarjetas, metadatos y JSON-LD) y quita lo que
+>    contradiga estas decisiones. Rastreo de enlaces, desbordes a 390 y 1280 px. Reporte final por
+>    punto.

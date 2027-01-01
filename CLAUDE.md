@@ -49,6 +49,7 @@ Estas reglas aplican SIEMPRE a todas las fases:
 - No romper lo hecho en fases anteriores.
 - Reutilizar componentes antes de crear nuevos.
 - Toda tarjeta que lleva a otra página es clicable en su totalidad y tiene indicador visible, en un solo componente reutilizable (ver `src/components/ServiceCard.astro`).
+- Las páginas de servicio y las tarjetas de servicio del inicio hablan como un profesional senior orientado a resultados y a los problemas que resuelve para el cliente, nunca como una lista de herramientas: nombres de tecnología solo donde aporten al cliente, como mucho una frase corta, nunca en viñetas, y sin jerga operativa (Systemd, Composer, PHP-FPM, Bootstrap, etc.).
 
 ---
 

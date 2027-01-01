@@ -17,29 +17,28 @@ export const servicePages: ServicePageContent[] = [
 		slug: "sitios-web",
 		metaTitle: "Desarrollo de sitios web en Medellín, Colombia — Sebastian Jimenez",
 		metaDescription:
-			"Sitios web y landing pages a medida en Medellín, Colombia. Diseño, desarrollo y puesta en producción con HTML, CSS, JavaScript, React y Vue.js.",
+			"Sitios web rápidos y a medida en Medellín, Colombia: diseño, desarrollo y puesta en producción pensados para que el visitante te contacte y te encuentre en los buscadores.",
 		h1: "Sitios web y experiencias digitales",
 		intro:
-			"Construyo sitios corporativos y landing pages a medida, pensados para presentar tu negocio con claridad y llevar al visitante hasta la conversación de contacto. Trabajo desde Medellín, Antioquia, Colombia, con clientes en el país y de forma remota en Latinoamérica.",
+			"Construyo sitios rápidos y claros, a medida para tu negocio y nunca sobre una plantilla genérica, pensados para llevar al visitante hasta la conversación de contacto y para que te encuentren en los buscadores.",
 		incluye: [
-			"Maquetación con HTML, CSS y JavaScript, con React o Vue.js cuando el sitio necesita interactividad.",
-			"Interfaces con Bootstrap o Tailwind CSS según lo que pida el proyecto.",
-			"Publicación y puesta en producción del sitio ya terminado.",
+			"Diseño y desarrollo a medida, sin plantillas genéricas: cada sitio se piensa para presentar tu negocio con claridad.",
+			"Uso Astro para sitios de contenido, y Laravel cuando el sitio necesita un panel administrable.",
+			"Puesta en producción del sitio ya terminado.",
 		],
 	},
 	{
 		slug: "aplicaciones-a-medida",
 		metaTitle: "Aplicaciones a medida y paneles administrativos — Medellín, Colombia",
 		metaDescription:
-			"Desarrollo de aplicaciones web y paneles administrativos a medida en Medellín, Colombia, con PHP/Laravel, Python/Django, Node.js y bases de datos relacionales.",
+			"Desarrollo de aplicaciones web y paneles administrativos a medida en Medellín, Colombia, para digitalizar procesos, centralizar información y automatizar tareas repetitivas.",
 		h1: "Aplicaciones a medida y paneles administrativos",
 		intro:
-			"Diseño, desarrollo e implemento aplicaciones web y paneles administrativos para digitalizar procesos y centralizar información, desde Medellín, Antioquia, Colombia, con clientes en el país y de forma remota en Latinoamérica.",
+			"Diseño, desarrollo e implemento aplicaciones web y paneles administrativos para digitalizar procesos, centralizar información y darle más control a tu operación.",
 		incluye: [
-			"Backend con PHP (Laravel), Python (Django), Node.js, C# o Java (Spring Boot), según el proyecto.",
-			"Bases de datos MySQL o SQL Server, consumo e integración de APIs REST.",
-			"Automatización de procesos y reportes personalizados.",
-			"Ejemplos de este tipo de trabajo: sistemas de gestión de inventarios y ventas, agendas y citas con automatización de reuniones, control de parqueaderos (ingresos, salidas, tarifas y reportes), y plataformas de gestión de solicitudes con control de estados.",
+			"Paneles administrativos a medida que centralizan la información de tu negocio en un solo lugar.",
+			"Automatización de procesos y reportes personalizados, para dejar de repetir trabajo manual.",
+			"Ejemplos de este tipo de trabajo: agendas y citas con automatización de reuniones, y plataformas de gestión de solicitudes con control de estados.",
 		],
 	},
 	{
@@ -60,15 +59,14 @@ export const servicePages: ServicePageContent[] = [
 		slug: "infraestructura",
 		metaTitle: "Infraestructura y despliegue de aplicaciones — Medellín, Colombia",
 		metaDescription:
-			"Configuración de servidores Linux en AWS, despliegue y diagnóstico de aplicaciones en producción. Servicio desde Medellín, Antioquia, Colombia.",
+			"Configuración de servidores, publicación de aplicaciones y diagnóstico de problemas en producción. Servicio de infraestructura desde Medellín, Antioquia, Colombia.",
 		h1: "Infraestructura y despliegue",
 		intro:
-			"Configuro servidores, publico aplicaciones y diagnostico problemas en producción, desde Medellín, Antioquia, Colombia, con clientes en el país y de forma remota en Latinoamérica.",
+			"Configuro servidores, pongo en producción tus aplicaciones y diagnostico los problemas que aparecen ahí, para que lo que construiste funcione de verdad cuando más importa.",
 		incluye: [
-			"Servidores Linux en AWS, Apache, Nginx y PHP-FPM.",
-			"Publicación de servicios Node.js administrados con Systemd.",
-			"Control de versiones con Git, gestión de dependencias con Composer.",
-			"Despliegue y diagnóstico de aplicaciones ya en producción.",
+			"Configuración de servidores para alojar y ejecutar tus aplicaciones.",
+			"Publicación de aplicaciones ya construidas, listas para producción.",
+			"Diagnóstico y solución de problemas en aplicaciones que ya están en producción.",
 		],
 	},
 ];

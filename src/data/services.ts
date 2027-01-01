@@ -44,7 +44,7 @@ export const servicios: Servicio[] = [
 		numero: "04 / INFRA",
 		titulo: "Infraestructura y despliegue",
 		descripcion:
-			"Configuración de servidores, publicación de aplicaciones, integración de servicios y mejoras técnicas para mantener tus soluciones disponibles y preparadas para crecer.",
+			"Configuro servidores, publico tus aplicaciones y resuelvo los problemas que aparecen en producción, para que lo que construiste funcione de verdad cuando el cliente lo necesita.",
 		icono: `<path d="M4 18V6l8-3 8 3v12l-8 3-8-3Z"/><path d="m4 6 8 3 8-3M12 9v12M8 4.5l8 3"/>`,
 	},
 ];

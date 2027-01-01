@@ -207,3 +207,48 @@ de navegación sin que el usuario lo confirme.
 No se toca: la cuadrícula de `/servicios` (el hub) porque esa página no existe todavía en el
 proyecto (no hay ruta `src/pages/servicios/index.astro`); la regla en `CLAUDE.md` deja el patrón
 listo para cuando se cree.
+
+## Ajuste de textos — tono profesional y hechos del CV (msg. 490, misma rama modulo/seo)
+
+Fuente de hechos actualizada por el usuario (él es la fuente): `docs/hechos-verificados.md`
+pierde la mención a C#, pierde los ejemplos de ventas/inventario de comercio y de parqueaderos, y
+gana la mención a Astro como tecnología que usa.
+
+1. **Tono en páginas de servicio y tarjetas del inicio**: reescribir como profesional senior
+   orientado a resultados, sin listas de herramientas ni jerga operativa. Máximo una frase de
+   tecnología cuando aporte al cliente. Regla nueva en `CLAUDE.md`. Criterio: lectura de
+   `service-pages.ts` y `services.ts` sin viñetas de tecnología ni términos (Systemd, Composer,
+   PHP-FPM, Bootstrap) fuera de `docs/hechos-verificados.md`.
+2. **Sitios web**: enfoque conceptual (rapidez, claridad, conversión a contacto, SEO, a medida,
+   puesta en producción); quitar Bootstrap/Tailwind; una frase: Astro para contenido, Laravel para
+   panel administrable. Criterio: `incluye` sin listas de tecnología salvo esa frase.
+3. **Aplicaciones a medida**: quitar C#, ventas/inventario de ventas/parqueaderos; conceptual
+   (digitalizar procesos, paneles, centralizar información, automatización, reportes); ejemplos
+   permitidos: agendas/citas, gestión de solicitudes con estados. Criterio: 0 menciones a C#,
+   ventas, inventario de ventas o parqueadero en `aplicaciones-a-medida`.
+4. **Infraestructura**: sin lista de herramientas, solo los 3 hechos permitidos (configuración de
+   servidores, publicación de aplicaciones, diagnóstico en producción); sin inventar garantías,
+   respaldos, monitoreo o disponibilidad. Criterio: 0 nombres de herramienta en `intro`/`incluye`,
+   0 palabras de disponibilidad/garantía no verificadas.
+5. **Ubicación**: la frase larga de Medellín/Latinoamérica sale de las 4 páginas de servicio y se
+   dice una sola vez en el inicio (`About.astro`, sección Sobre mí). Se conserva "Medellín" en
+   `metaTitle`/`metaDescription`/JSON-LD de cada página de servicio y del sitio, para el SEO local.
+   Criterio: 0 apariciones de la frase larga en `service-pages.ts`; 1 aparición en `About.astro`.
+6. **Tiendas en línea**: no se toca ningún texto de `tiendas-en-linea` en `service-pages.ts` ni
+   `services.ts`. Dependencias a avisar si el usuario decide eliminar el servicio: tarjeta en
+   `services.ts` (inicio y "otros servicios" de las demás páginas de servicio, vía `ServiceCard`),
+   ruta generada `src/pages/servicios/tiendas-en-linea/`, entrada en `sitemap.xml` (generada por
+   `@astrojs/sitemap` desde las rutas). No hay enlace en `Header.astro`, `Footer.astro` ni hub
+   (no existe) que dependa del slug directamente — confirmado por búsqueda en el repo.
+7. **Resto del sitio**: revisar inicio, tarjetas, metadatos y JSON-LD por contradicciones con los
+   puntos 1-5. Confirmado por búsqueda en el repo: `BaseLayout.astro`, `docs/seo.md`,
+   `Header.astro`, `Footer.astro` y los JSON-LD de `[slug].astro`/`BaseLayout.astro` no mencionan
+   C#, ventas ni parqueadero — sin cambios ahí. `About.astro` lista "Astro" como tecnología que
+   falta (se añade, pedido explícito del usuario); esa misma lista ya incluye WordPress, Joomla,
+   WooCommerce y Next.js, que no están en `docs/hechos-verificados.md` — decisión por falta de
+   especificación: no se tocan porque el mensaje del usuario no pide revisar esa lista de
+   habilidades y no contradicen los puntos 1-5; se reporta como hallazgo pendiente de su decisión,
+   no se corrige sin que él lo pida.
+
+Verificación: rastreo de enlaces internos (0 rotos), desbordes a 390/1280 px, lectura cruzada de
+cada texto nuevo contra `docs/hechos-verificados.md`.

@@ -98,6 +98,22 @@ a la FASE 1.
   `astro check` 0 errores, `npm run build` 8 páginas, 1 enlace por tarjeta sin anidados (rastreo
   en 5 páginas, 0 rotos), contraste del indicador 13.9:1, foco visible, área clicable = tarjeta
   completa salvo el radio de esquina, 1/2/3 columnas en 360-390/768/1280 sin desborde.
+- [x] F4.13 Ajuste de textos: tono senior sin jerga/herramientas en páginas de servicio y
+  tarjetas del inicio (regla nueva en `CLAUDE.md`); `docs/hechos-verificados.md` actualizado
+  (sin C#, sin ventas/parqueadero, con Astro); sitios-web y aplicaciones-a-medida reescritas
+  (sin Bootstrap/Tailwind/C#/ventas/parqueadero, una frase Astro+Laravel en sitios-web);
+  infraestructura sin lista de herramientas ni disponibilidad/garantías inventadas; frase de
+  ubicación movida de las 4 páginas de servicio a `About.astro` (1 sola vez), Medellín se
+  conserva en metaTitle/metaDescription/JSON-LD; `tiendas-en-linea` sin tocar (msg. 490) —
+  verificado: `astro check` 0 errores, `npm run build` 8 páginas, 0 enlaces rotos (6 únicos),
+  0 términos prohibidos fuera de `tiendas-en-linea`, 0 desbordes en inicio y las 3 páginas
+  reescritas a 390/1280 px, frase de ubicación y "Astro" presentes 1 vez en el inicio.
+  Dependencias de `tiendas-en-linea` si se decide eliminar: tarjeta en `services.ts` (aparece en
+  inicio y en "Otros servicios" de las demás páginas vía `ServiceCard`), ruta generada
+  `/servicios/tiendas-en-linea/`, su entrada en `sitemap.xml` (automática); no depende de
+  `Header.astro`/`Footer.astro` ni de un hub (no existe). Hallazgo no corregido (fuera de
+  alcance, reportado al usuario): `About.astro` lista WordPress, Joomla, WooCommerce y Next.js
+  como habilidades, sin respaldo en `docs/hechos-verificados.md`.
 
 ## FASE 5 — Formulario de contacto funcionando (`modulo/contacto-api`)
 
