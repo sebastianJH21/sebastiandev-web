@@ -18,11 +18,6 @@ if (contactForm && formStatus) {
     event.preventDefault();
     if (!contactForm.reportValidity()) return;
 
-    if (!CONTACT_EMAIL || CONTACT_EMAIL.includes('TU_CORREO')) {
-      setStatus('error', 'Error: antes de publicar, reemplaza CONTACT_EMAIL y el correo visible por tu dirección real.');
-      return;
-    }
-
     setStatus('sending', 'Preparando tu mensaje…');
 
     const data = new FormData(contactForm);

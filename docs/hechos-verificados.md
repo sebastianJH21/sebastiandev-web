@@ -37,7 +37,7 @@ Fuente: CV de Sebastian Jimenez, entregado por él el 2026-12-31, y sus indicaci
 - Nombre de la empresa donde trabaja actualmente, su cargo en ella ni detalle de sus proyectos internos. La plataforma de gestión de tickets y tareas y el Dashboard de visitas pertenecen a ese ámbito: nada de detalle, enlaces, repositorios ni capturas con datos reales de la empresa.
 - Experiencia en tiendas en línea, ventas o pasarelas de pago: no figura en el CV; no se afirma (servicio retirado).
 - Dashboard de visitas (entorno empresarial): el único dato que se afirma es que procesa/visualiza millones de registros (confirmado por el usuario, 2027-01-01); sin nombre de empresa, cliente ni otra cifra.
-- Teléfono, correo, dirección, foto o datos personales del CV, salvo que el usuario los entregue explícitamente para el sitio (pendientes del usuario).
+- Teléfono, dirección, foto u otros datos personales del CV, salvo que el usuario los entregue explícitamente para el sitio. El correo de contacto (`sebastianjimenez2108@outlook.com`), GitHub (`https://github.com/sebastianJH21`) y LinkedIn (`https://www.linkedin.com/in/sebastian-jimenez-ba6924318`) ya fueron entregados por el usuario (2027-01-02) y sí se publican.
 - Formación académica y cursos (no se publican por ahora).
 - Cifras de clientes, precios, plazos, certificaciones o premios: no figuran en el CV; no inventarlos.
 - El nombre "PsicoCMS": el producto se llama AgenderCMS.

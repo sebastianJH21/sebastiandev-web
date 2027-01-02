@@ -23,6 +23,14 @@ npm install
 | `npm run preview` | Sirve `dist/` localmente para revisar el resultado de `build`. |
 | `npm run check` | Verifica tipos y errores de Astro (`astro check`). |
 
+## Variables de entorno
+
+Copia `.env.example` a `.env` si quieres sobreescribir algún valor; el sitio funciona sin él.
+
+| Variable | Qué hace | Por defecto |
+|---|---|---|
+| `PUBLIC_CONTACT_EMAIL` | Correo mostrado en "Contacto", el enlace `mailto:` y el JSON-LD. | El correo real del usuario, fijado en `src/data/site.ts`. |
+
 ## Estructura
 
 ```

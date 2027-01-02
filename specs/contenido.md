@@ -44,6 +44,34 @@ el usuario los entregue; mientras tanto el sitio se ve y funciona igual que en F
 visible, `mailto:` y el aviso del formulario); captura de estado en `project-map.md` como
 pendiente del usuario.
 
+## F2.2 (resuelto 2027-01-02) — Correo, GitHub y LinkedIn reales
+
+**Orden del usuario (Telegram, msg 514):** correo `sebastianjimenez2108@outlook.com`, GitHub
+`https://github.com/sebastianJH21`, LinkedIn `https://www.linkedin.com/in/sebastian-jimenez-ba6924318`.
+Reemplazar el marcador en todo el sitio (correo visible, `mailto:`, JSON-LD), dejar el correo
+configurable por variable de entorno con ese valor por defecto, quitar la guarda de envío si ya no
+aplica, añadir GitHub/LinkedIn donde corresponda (pie, contacto, `sameAs`) con
+`rel="noopener noreferrer"` y `target="_blank"` solo en enlaces externos, sin añadir otras redes.
+**Alcance real:** el correo y las redes ya estaban centralizados en `site.ts` y consumidos por
+`Contact.astro`, `Footer.astro`, `contact-form.js` y (vía `sameAs`) `BaseLayout.astro` — solo hace
+falta el valor real y, al quedar real, usarlo también en el campo `email` del JSON-LD de
+`personLd`, que antes no existía (no había correo real que poner). La guarda de
+`contact-form.js` que bloqueaba el envío si el correo seguía siendo el marcador deja de aplicar
+porque el correo ya no es el marcador; se quita (dead code), no se reemplaza por otra validación
+porque no hay ninguna regla de negocio nueva que lo pida.
+**Decisión por falta de especificación:** la variable de entorno se llama `PUBLIC_CONTACT_EMAIL`
+(no `CONTACT_EMAIL` como dice la orden en lenguaje de negocio) porque `contact-form.js` se ejecuta
+en el cliente y Astro/Vite solo exponen al bundle del navegador las variables con prefijo
+`PUBLIC_`; sin ese prefijo, `import.meta.env.CONTACT_EMAIL` sería `undefined` en producción. Mismo
+patrón que `PUBLIC_API_URL` ya definido para la FASE 5 en `CLAUDE.md`.
+**Criterio de aceptación:** 0 ocurrencias de `TU_CORREO@DOMINIO.COM` en `dist/`; correo, GitHub y
+LinkedIn visibles en el pie y en "Contacto"; `sameAs` y `email` presentes en el JSON-LD `Person`;
+enlaces externos (GitHub, LinkedIn) con `target="_blank"` y `rel="noopener noreferrer"`; el enlace
+`mailto:` sigue funcionando; el formulario ya no depende de la guarda de placeholder.
+**Verificación:** `astro check` (0 errores), `npm run build`, `grep -r "TU_CORREO" dist/` (0
+resultados), lectura de `dist/index.html` para confirmar correo/GitHub/LinkedIn y JSON-LD, revisión
+visual en Chrome DevTools (pie y sección contacto, 390/1280 px, sin desbordes).
+
 ## F2.3 — Proyectos: enlaces y capturas solo con autorización
 
 **Intención:** no publicar enlaces externos ni capturas de los 3 proyectos sin que el usuario
