@@ -217,3 +217,33 @@ detectado durante la FASE 1); empieza a registrar desde aquí en adelante.
 >    recorrido de clics desde el inicio hasta cada servicio.
 > Levanta el local por el túnel para que revise. No fusiones hasta que yo confirme. Reporte final
 > por punto, con la lista de lo que queda pendiente de mí.
+
+## 2027-01-02 — Mensaje 514 (Telegram)
+
+> Los datos de contacto reales son:
+> - Correo: sebastianjimenez2108@outlook.com
+> - GitHub: https://github.com/sebastianJH21
+> - LinkedIn: https://www.linkedin.com/in/sebastian-jimenez-ba6924318
+>
+> Primero, en una tarea pequeña (rama modulo/contenido, flujo completo con Revisor, QA y cola):
+> reemplaza el placeholder TU_CORREO@DOMINIO.COM en todo el sitio (correo visible, enlaces mailto,
+> JSON-LD) y deja CONTACT_EMAIL configurable por variable de entorno con ese valor por defecto.
+> Quita la guarda que bloquea el envío por correo placeholder solo si ya no aplica. Añade GitHub y
+> LinkedIn donde corresponda (pie, contacto, JSON-LD sameAs), con rel="noopener noreferrer" y
+> target="_blank" solo en enlaces externos. No añadas otras redes. Actualiza
+> docs/hechos-verificados.md y la lista "Pendientes del usuario" de project-map.md (quedan
+> pendientes solo: enlace de AgenderCMS, imágenes saneadas de los dos proyectos empresariales y la
+> decisión sobre WordPress/Joomla/Next.js).
+>
+> Luego continúa en este orden: FASE 7 (calidad), FASE 8 (panel-prep) y FASE 6 solo en modo
+> preparación: deja lista la build estática, la guía paso a paso para mí en Hostinger (incluido qué
+> hacer con el AI Builder del dominio principal, diciéndome exactamente qué pasos ejecuto yo) y la
+> lista de verificación previa a publicar. No publiques ni toques el dominio. FASE 5 (contacto por
+> API) sigue en "espera de decisión".
+>
+> Antes de empezar, confirma que no existe una ruta /blog sobrante: si existe, elimínala y quítala
+> del sitemap.
+>
+> Reglas del flujo: pushes a modulo/* automáticos; no fusiones a develop sin mi "N ok". Si hay 5
+> pendientes en la cola, detente y avísame. Anota cada tarea en docs/consumo.md. Al terminar cada
+> fase, reporte por Telegram.

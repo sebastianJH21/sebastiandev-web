@@ -42,9 +42,9 @@ a la FASE 1.
   `Services.astro`, `Process.astro`, `Projects.astro`, `Contact.astro`, `Footer.astro` y
   `contact-form.js` leen de ahí — `astro check` (0 errores), `npm run build`, conteos de nodos en
   `dist/index.html` y en navegador (Chrome DevTools) iguales a FASE 1.
-- [~] F2.2 Correo real y enlaces a redes — **pendiente del usuario** (ver "Pendientes del
-  usuario"). Marcador `TU_CORREO@DOMINIO.COM` centralizado en `src/data/site.ts`; `social: []`
-  (footer no muestra nada, igual que `template-ux`).
+- [x] F2.2 Correo real y enlaces a redes — resuelto (Telegram, 2027-01-02): correo, GitHub y
+  LinkedIn reales en `src/data/site.ts` (`PUBLIC_CONTACT_EMAIL` configurable por entorno),
+  mostrados en pie, contacto y `sameAs`/`email` del JSON-LD — ver `specs/contenido.md`.
 - [~] F2.3 Proyectos: enlaces y capturas — **resuelto para los 3 proyectos actuales** (confirmado
   por el usuario 2026-12-30): "PsicoCMS" renombrado a **AgenderCMS** (producto propio, sin enlace
   por no estar publicado aún); "Dashboard de visitas" y "ColmedStatus" son proyectos de la empresa
@@ -159,8 +159,6 @@ a la FASE 1.
 
 ## Pendientes del usuario
 
-- Correo de contacto real (reemplaza el marcador `TU_CORREO@DOMINIO.COM` en `src/data/site.ts`).
-- Redes sociales a mostrar (LinkedIn/GitHub/otras), si el usuario quiere incluirlas.
 - Enlace de AgenderCMS cuando el proyecto esté publicado (`src/data/projects.ts`).
 - Imágenes saneadas (datos ficticios, sin nombres de clientes, logos ni cifras reales) de la
   plataforma de gestión de tickets y tareas y del dashboard de visitas — nunca enlace, solo
@@ -168,9 +166,9 @@ a la FASE 1.
 - Decisión sobre WordPress, Joomla y Next.js en `About.astro`: no están en el CV, quedan "por
   confirmar" en `specs/seo.md`; no se tocan hasta que el usuario lo indique.
 
-**Regla de despliegue (confirmada 2026-12-30):** no se despliega a producción (FASE 6) mientras
-el correo de contacto siga siendo el marcador `TU_CORREO@DOMINIO.COM`. Si se llega a ese punto sin
-el correo real, avisar al usuario antes de continuar.
+**Regla de despliegue (confirmada 2026-12-30, cumplida 2027-01-02):** no se despliega a producción
+(FASE 6) mientras el correo de contacto siga siendo el marcador `TU_CORREO@DOMINIO.COM`. Ya no
+aplica: el correo real está en `src/data/site.ts` desde esta tarea.
 
 ## Decisiones por falta de especificación (registro)
 

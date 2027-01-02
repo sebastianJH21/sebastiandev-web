@@ -5,6 +5,8 @@
 .contact-copy h2 { max-width: 55rem; margin: 2.2rem 0; font-size: clamp(4.48rem, 5.5vw, 8.48rem); line-height: .98; letter-spacing: -.08em; font-weight: 600; }
 .contact-copy p { max-width: 39rem; color: var(--muted); font-size: 1.3rem; line-height: 1.9; }
 .contact-email { display: inline-flex; align-items: center; gap: 1rem; margin-top: 3rem; color: var(--lavender); font: 1.2rem var(--mono); border-bottom: .1rem solid rgba(189,160,255,.35); padding-bottom: .8rem; }
+.contact-social { display: flex; flex-wrap: wrap; gap: 2rem; }
+.contact-social .contact-email { margin-top: 1.5rem; }
 .contact-form { position: relative; z-index: 1; display: flex; flex-direction: column; gap: 1.7rem; padding-top: .8rem; }
 .field { display: flex; flex-direction: column; gap: .8rem; }
 .field label { color: #b8afc5; font: 1rem var(--mono); letter-spacing: .08em; text-transform: uppercase; }

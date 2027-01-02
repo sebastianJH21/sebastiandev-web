@@ -4,8 +4,10 @@ export interface EnlaceSocial {
 }
 
 export const site = {
-	/** Marcador. Se reemplaza por el correo real que entregue el usuario (FASE 2, F2.2). */
-	contactEmail: "TU_CORREO@DOMINIO.COM",
-	/** Vacío mientras el usuario no entregue sus redes (FASE 2, F2.2). El footer no muestra esta sección si está vacío. */
-	social: [] as EnlaceSocial[],
+	/** Configurable por variable de entorno; valor real del usuario como respaldo (FASE 2, F2.2). */
+	contactEmail: import.meta.env.PUBLIC_CONTACT_EMAIL || "sebastianjimenez2108@outlook.com",
+	social: [
+		{ nombre: "GitHub", url: "https://github.com/sebastianJH21" },
+		{ nombre: "LinkedIn", url: "https://www.linkedin.com/in/sebastian-jimenez-ba6924318" },
+	] as EnlaceSocial[],
 };
