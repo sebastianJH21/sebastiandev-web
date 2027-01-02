@@ -143,7 +143,11 @@ a la FASE 1.
 
 ## FASE 8 — Preparación para el panel (`modulo/panel-prep`)
 
-- [ ] No iniciada.
+- [x] F8.1 — `docs/panel.md`: arquitectura de los 3 dominios, cookies compartidas
+  `.sebastiandev.pro`, CORS para `panel.sebastiandev.pro` (a implementar en el otro repositorio) y
+  qué datos salen hoy (ninguno). Sin código del panel en este repositorio. Ver `specs/panel-prep.md`.
+- [x] F8.2 — Verificado: `src/data/*.ts` ya exporta datos tipados por nombre; un cambio futuro a
+  llamadas de API no tocaría componentes. Sin cambios de código (patrón ya existente desde FASE 2).
 
 ## Cola de aprobación
 
