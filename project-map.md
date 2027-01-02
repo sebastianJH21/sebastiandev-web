@@ -77,7 +77,9 @@ a la FASE 1.
 
 **FASE 3 completa, verificada sin desbordes en 360/390/768/1280 px** (`astro check` 0 errores,
 `npm run build` sin avisos, `semgrep` 0 hallazgos, medición en Chrome DevTools — detalle en
-`specs/mejoras-diseno.md`). **Detenida antes de fusionar en `develop`**, según instrucción.
+`specs/mejoras-diseno.md`). **Fusionada en `develop`** (commit `45a6db5`) — corregido aquí
+2027-01-02: este archivo decía "detenida antes de fusionar", pero el código ya la tenía integrada
+(gana el código sobre el mapa desactualizado, `CLAUDE.md`).
 
 ## FASE 4 — SEO (`modulo/seo`)
 
