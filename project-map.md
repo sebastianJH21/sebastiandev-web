@@ -147,9 +147,15 @@ a la FASE 1.
 
 ## Cola de aprobación
 
-- F4.14 — "[F4.14] Retira el servicio de tiendas en línea y ajusta proyectos del inicio",
-  PR #1 (`modulo/seo` → `develop`), etiqueta `pendiente-negocio`. Revisor APROBADO, QA PASA.
-  Esperando decisión del usuario (2027-01-01).
+- F4.14 — "[F4.14] Retira el servicio de tiendas en línea y ajusta proyectos del inicio", PR #1
+  (`modulo/seo` → `develop`), etiqueta `aprobado`. Revisor APROBADO, QA PASA. **Aprobada por el
+  usuario (2027-01-01) y fusionada en `develop`** (commit `1ca3d90`). QA de integración en
+  `develop` encontró 1 defecto preexistente (no introducido por esta fusión): `contact-form.js`
+  lanzaba `TypeError` en consola en páginas sin `#contactForm` (servicios, blog, privacidad), por
+  cargarse global desde `BaseLayout.astro` sin comprobar que el formulario existiera. Corregido con
+  una guarda (`if (contactForm && formStatus)`), commit `ad7134b`, directo en `develop` (reparación
+  sin módulo). Reverificado por QA: PASA, 0 errores de consola en las 6 rutas, envío del formulario
+  en el inicio sigue funcionando.
 
 ## Pendientes del usuario
 
