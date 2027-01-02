@@ -159,13 +159,20 @@ a la FASE 1.
 
 ## FASE 8 — Preparación para el panel (`modulo/panel-prep`)
 
-- [ ] No iniciada.
+- [x] F8.1 — `docs/panel.md`: arquitectura de los 3 dominios, cookies compartidas
+  `.sebastiandev.pro`, CORS para `panel.sebastiandev.pro` (a implementar en el otro repositorio) y
+  qué datos salen hoy (ninguno). Sin código del panel en este repositorio. Ver `specs/panel-prep.md`.
+- [x] F8.2 — Verificado: `src/data/*.ts` ya exporta datos tipados por nombre; un cambio futuro a
+  llamadas de API no tocaría componentes. Sin cambios de código (patrón ya existente desde FASE 2).
 
 ## Cola de aprobación
 
 - F7 — "[F7] Auditoría de calidad: accesibilidad, HTML y enlaces", PR #3 (`modulo/calidad` →
-  `develop`), etiqueta `pendiente-negocio`. Revisor APROBADO, QA PASA. Esperando decisión del
-  usuario. Sin cambio visible (solo accesibilidad/HTML).
+  `develop`), etiqueta `aprobado`. Revisor APROBADO, QA PASA. **Aprobada por el usuario (2027-01-02)
+  y fusionada en `develop`.**
+- F8 — "[F8] Preparación para el panel futuro", PR #4 (`modulo/panel-prep` → `develop`), etiqueta
+  `aprobado`. Revisor APROBADO (sin QA, solo documentación). **Aprobada por el usuario (2027-01-02)
+  y fusionada en `develop`.**
 - F4.14 — "[F4.14] Retira el servicio de tiendas en línea y ajusta proyectos del inicio", PR #1
   (`modulo/seo` → `develop`), etiqueta `aprobado`. Revisor APROBADO, QA PASA. **Aprobada por el
   usuario (2027-01-01) y fusionada en `develop`** (commit `1ca3d90`). QA de integración en
