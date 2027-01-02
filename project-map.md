@@ -151,6 +151,8 @@ a la FASE 1.
 
 ## Cola de aprobación
 
+- F8 — "[F8] Preparación para el panel futuro", PR #4 (`modulo/panel-prep` → `develop`), etiqueta
+  `pendiente-negocio`. Revisor APROBADO (sin QA, solo documentación). Esperando decisión del usuario.
 - F4.14 — "[F4.14] Retira el servicio de tiendas en línea y ajusta proyectos del inicio", PR #1
   (`modulo/seo` → `develop`), etiqueta `aprobado`. Revisor APROBADO, QA PASA. **Aprobada por el
   usuario (2027-01-01) y fusionada en `develop`** (commit `1ca3d90`). QA de integración en
