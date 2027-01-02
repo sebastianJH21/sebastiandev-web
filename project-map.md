@@ -163,6 +163,9 @@ a la FASE 1.
 
 ## Cola de aprobación
 
+- F7 — "[F7] Auditoría de calidad: accesibilidad, HTML y enlaces", PR #3 (`modulo/calidad` →
+  `develop`), etiqueta `pendiente-negocio`. Revisor APROBADO, QA PASA. Esperando decisión del
+  usuario. Sin cambio visible (solo accesibilidad/HTML).
 - F4.14 — "[F4.14] Retira el servicio de tiendas en línea y ajusta proyectos del inicio", PR #1
   (`modulo/seo` → `develop`), etiqueta `aprobado`. Revisor APROBADO, QA PASA. **Aprobada por el
   usuario (2027-01-01) y fusionada en `develop`** (commit `1ca3d90`). QA de integración en
