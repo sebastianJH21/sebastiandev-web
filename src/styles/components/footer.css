@@ -2,7 +2,7 @@
 .footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 2rem; }
 .footer small { color: #716a7d; font-size: 1rem; }
 .footer-links { display: flex; gap: 2.2rem; }
-.footer-links a { color: #8c8499; font-size: 1rem; transition: color .2s; }
+.footer-links a { display: inline-flex; align-items: center; padding: 1.6rem 0; margin: -1.6rem 0; color: #8c8499; font-size: 1rem; transition: color .2s; }
 .footer-links a:hover { color: var(--lavender); }
 .back-top { display: inline-flex; gap: .8rem; align-items: center; padding: 1.6rem 0; margin: -1.6rem 0; color: #a69db3; font: .9rem var(--mono); }
 

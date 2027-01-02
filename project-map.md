@@ -139,7 +139,23 @@ a la FASE 1.
 
 ## FASE 7 — Calidad y producción (`modulo/calidad`)
 
-- [ ] No iniciada.
+- [x] F7.1 Comprobaciones automáticas: `astro check` 0 errores, `npm run build` 7 páginas sin
+  avisos nuevos, 0 enlaces rotos (131 revisados), `html-validate` — 3 hallazgos reales corregidos
+  (botón sin `type`, `aria-label` sin rol ARIA ×2); `no-inline-style` (8, patrón preexistente
+  desde FASE 1) documentado como aceptado, no corregido (no es error de validez HTML).
+- [x] F7.2 Accesibilidad: 94→100/100 en Lighthouse (home y `/servicios/sitios-web/`, móvil y
+  escritorio) tras corregir `heading-order` (`About.astro` h3→h2), `target-size` (`.footer-links
+  a` a 46px de alto) y el `aria-label` del logo. 1 hallazgo de peso 0 aceptado (detalle y por qué
+  en `specs/calidad.md`, F7.2). Buenas prácticas, SEO y exploración agéntica: 100/100.
+- [x] F7.3 Sin desbordes en 360/390/768/1280 px (inicio). Movimiento reducido no re-verificado
+  (sin cambios en animaciones; cubierto en FASE 3).
+- [x] F7.4 Core Web Vitals sin regresión: LCP 313ms, CLS 0.00 en local sin limitación.
+- [x] F7.5 `npm audit`: 5 vulnerabilidades, todas preexistentes en `SECURITY-BACKLOG.md` (cadena
+  de Astro), ninguna nueva. `semgrep` 0 hallazgos en los archivos tocados.
+
+**FASE 7 completa** (detalle en `specs/calidad.md`). Auditoría corrida sobre `develop`
+(commit `9e921d9`); no incluye aún F2.2 (correo/redes), que sigue en cola de aprobación en
+`modulo/contenido`.
 
 ## FASE 8 — Preparación para el panel (`modulo/panel-prep`)
 
