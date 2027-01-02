@@ -72,6 +72,38 @@ enlaces externos (GitHub, LinkedIn) con `target="_blank"` y `rel="noopener noref
 resultados), lectura de `dist/index.html` para confirmar correo/GitHub/LinkedIn y JSON-LD, revisión
 visual en Chrome DevTools (pie y sección contacto, 390/1280 px, sin desbordes).
 
+## F2.2.1 (resuelto 2027-01-02) — Rechazo de PR #2 y reubicación de GitHub/LinkedIn
+
+**Orden del usuario (Telegram, msg 519):** "2 no esta ok, al abrir el tunel y bajar al formulario
+sigue apareciendo el correo TU_CORREO@DOMINIO.COM y los links de github y de LinkedIn tampoco con
+visibles. Sin embargo esos dos link nos deberian ir en el formulario, deberian ir en la sesión de
+proyectos, puede ser al final despues del ultimo proyecto que se muestra."
+**Investigación del reporte del correo placeholder:** reproducido el build de `modulo/contenido`
+en un árbol aislado (`git worktree`, sin tocar `dist/` compartido) — `grep -c TU_CORREO
+dist/index.html` → `0`; correo, GitHub y LinkedIn correctos en el HTML generado. El código de F2.2
+era correcto. Causa real: el servidor de previsualización que el usuario probó por el túnel servía
+`dist/` del árbol de trabajo principal, que se sobrescribió con builds posteriores de otras ramas
+(`modulo/calidad`, `develop`) antes de que el usuario terminara de probar — no es un defecto de
+código de F2.2. **Decisión por falta de especificación:** no se reabre F2.2 como defecto; se deja
+esta nota y, de ahora en más, cualquier verificación de build para pruebas del usuario se hace en
+un árbol aislado (`git worktree`), nunca en el árbol principal compartido con otras ramas.
+**Regla de negocio (alcance, no ambigua):** el usuario pide explícitamente que GitHub/LinkedIn no
+vayan en el formulario de contacto, sino al final de la sección "Proyectos", después del último
+proyecto mostrado.
+**Alcance real:** se retira `.contact-social` de `Contact.astro` (el correo real con `mailto:`
+permanece ahí, solo se retiran los dos enlaces externos); se añade un bloque `.projects-social` en
+`Projects.astro`, fuera de la rama condicional de lista/estado vacío, para que se muestre siempre
+al final de la sección. El pie (`Footer.astro`) no se toca: el usuario solo se refirió al
+formulario, y un enlace de navegación global en el pie no contradice pedir que no estén *en el
+formulario*.
+**Criterio de aceptación:** 0 ocurrencias de `TU_CORREO@DOMINIO.COM` en `dist/`; `Contact.astro` ya
+no contiene enlaces a GitHub/LinkedIn; ambos enlaces aparecen en `Projects.astro`, después del
+último proyecto (o del mensaje de estado vacío), con `target="_blank"` y `rel="noopener
+noreferrer"`.
+**Verificación:** build aislado (`git worktree`) + `grep -c TU_CORREO`, `grep -c contact-social`
+(0), y lectura del HTML generado confirmando `projects-social` justo antes del cierre de
+`#proyectos` con los dos enlaces reales.
+
 ## F2.3 — Proyectos: enlaces y capturas solo con autorización
 
 **Intención:** no publicar enlaces externos ni capturas de los 3 proyectos sin que el usuario

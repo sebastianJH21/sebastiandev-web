@@ -1,4 +1,6 @@
 .project-list { display: grid; gap: 2rem; }
+.projects-social { display: flex; flex-wrap: wrap; gap: 2rem; margin-top: 4rem; }
+.projects-social a { display: inline-flex; align-items: center; gap: 1rem; color: var(--lavender); font: 1.2rem var(--mono); border-bottom: .1rem solid rgba(189,160,255,.35); padding-bottom: .8rem; }
 .project-card { --tilt-x: 0deg; --tilt-y: 0deg; position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 4.4rem; min-height: 36.5rem; padding: 2.2rem; border: .1rem solid var(--line); border-radius: 2rem; background: linear-gradient(110deg, rgba(255,255,255,.035), rgba(255,255,255,.008)); overflow: hidden; transform: perspective(1200px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y)); transform-style: preserve-3d; transition: border-color .3s, transform .18s ease-out, background .3s; }
 .project-card:hover { border-color: rgba(189,160,255,.38); background: linear-gradient(110deg, rgba(189,160,255,.06), rgba(255,255,255,.012)); }
 .project-card:nth-child(even) { grid-template-columns: 1fr 1fr; }

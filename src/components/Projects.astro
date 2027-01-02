@@ -1,6 +1,7 @@
 ---
 import "../styles/components/projects.css";
 import { proyectos, proyectosHeading } from "../data/projects";
+import { site } from "../data/site";
 
 const visuales = [
 	`<div class="mock-window"><div class="mock-bar"><i></i><i></i><i></i></div><div class="cms-ui"><div class="cms-side"><div class="cms-logo"></div><div class="cms-line active"></div><div class="cms-line"></div><div class="cms-line"></div><div class="cms-line"></div><div class="cms-line"></div></div><div class="cms-main"><div class="cms-title"></div><div class="cms-sub"></div><div class="cms-tiles"><div class="cms-tile"></div><div class="cms-tile"></div></div><div class="cms-chart"></div></div></div></div>`,
@@ -42,5 +43,8 @@ const visuales = [
 		) : (
 			<p class="muted">Pronto mostraré proyectos aquí.</p>
 		)}
+		<div class="projects-social">
+			{site.social.map((enlace) => <a href={enlace.url} target="_blank" rel="noopener noreferrer">{enlace.nombre} <span>↗</span></a>)}
+		</div>
 	</div>
 </section>

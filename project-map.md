@@ -45,6 +45,10 @@ a la FASE 1.
 - [x] F2.2 Correo real y enlaces a redes — resuelto (Telegram, 2027-01-02): correo, GitHub y
   LinkedIn reales en `src/data/site.ts` (`PUBLIC_CONTACT_EMAIL` configurable por entorno),
   mostrados en pie, contacto y `sameAs`/`email` del JSON-LD — ver `specs/contenido.md`.
+- [x] F2.2.1 Rechazo de PR #2 y corrección (Telegram, 2027-01-02, msg 519): el correo placeholder
+  que vio el usuario fue un `dist/` compartido sobrescrito por builds de otras ramas, no un defecto
+  de F2.2 (confirmado en build aislado). GitHub y LinkedIn se retiran del formulario de contacto y
+  se añaden al final de "Proyectos", después del último proyecto — ver `specs/contenido.md`.
 - [~] F2.3 Proyectos: enlaces y capturas — **resuelto para los 3 proyectos actuales** (confirmado
   por el usuario 2026-12-30): "PsicoCMS" renombrado a **AgenderCMS** (producto propio, sin enlace
   por no estar publicado aún); "Dashboard de visitas" y "ColmedStatus" son proyectos de la empresa
@@ -149,8 +153,11 @@ a la FASE 1.
 
 ## Cola de aprobación
 
-- F2.2 — "[F2.2] Correo, GitHub y LinkedIn reales", PR #2 (`modulo/contenido` → `develop`),
-  etiqueta `pendiente-negocio`. Revisor APROBADO, QA PASA. Esperando decisión del usuario.
+- F2.2 — "[F2.2] Correo, GitHub y LinkedIn reales", PR #2 (`modulo/contenido` → `develop`).
+  **Rechazado por el usuario (2027-01-02, msg 519)**: correo placeholder visible (causa real:
+  `dist/` compartido sobrescrito, no un defecto de F2.2) y pidió que GitHub/LinkedIn no vayan en el
+  formulario sino al final de "Proyectos". Corregido (ver F2.2.1); pendiente de nueva corrida de
+  Revisor/QA y de actualizar el PR.
 - F4.14 — "[F4.14] Retira el servicio de tiendas en línea y ajusta proyectos del inicio", PR #1
   (`modulo/seo` → `develop`), etiqueta `aprobado`. Revisor APROBADO, QA PASA. **Aprobada por el
   usuario (2027-01-01) y fusionada en `develop`** (commit `1ca3d90`). QA de integración en

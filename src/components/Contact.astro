@@ -11,9 +11,6 @@ import { site } from "../data/site";
 				<h2>¿Tienes una idea <span class="accent">en mente?</span></h2>
 				<p>Cuéntame qué quieres construir, qué proceso te gustaría mejorar o qué reto enfrenta tu negocio. Podemos empezar con una conversación.</p>
 				<a class="contact-email" href={`mailto:${site.contactEmail}`}>{site.contactEmail} <span>↗</span></a>
-				<div class="contact-social">
-					{site.social.map((enlace) => <a class="contact-email" href={enlace.url} target="_blank" rel="noopener noreferrer">{enlace.nombre} <span>↗</span></a>)}
-				</div>
 			</div>
 			<form class="contact-form" id="contactForm">
 				<div class="field"><label for="name">Tu nombre</label><input id="name" name="name" type="text" placeholder="¿Cómo te llamas?" autocomplete="name" required /></div>
