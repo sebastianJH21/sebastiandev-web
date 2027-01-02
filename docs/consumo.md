@@ -4,3 +4,4 @@ Fecha | Tarea | Revisor (veces, resultado) | QA (veces, resultado) | Defectos en
 ---|---|---|---|---
 2027-01-01 | F4.14 — Retiro de tiendas en línea y reescritura de proyectos (modulo/seo) | 1, APROBADO | 1, PASA | Revisor: 1 menor ("millones de registros" vs. "millones de filas" en hechos-verificados.md, no bloqueante). QA: ninguno.
 2027-01-01 | F4.14 — Integración en develop (PR #1 fusionado) | — | 2 (1 FALLA, 1 PASA tras corrección) | QA de integración: `TypeError` en consola en páginas sin formulario de contacto (`contact-form.js`), defecto preexistente expuesto por la fusión, no introducido por ella. Corregido (commit `ad7134b`) y reverificado.
+2027-01-02 | F6 — Preparación de despliegue, sin publicar (modulo/despliegue) | pendiente | no aplica (solo preparación/documentación) | Ninguno.

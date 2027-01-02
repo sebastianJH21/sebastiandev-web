@@ -135,7 +135,16 @@ a la FASE 1.
 
 ## FASE 6 — Despliegue en Hostinger (`modulo/despliegue`)
 
-- [ ] No iniciada.
+- [x] F6.1 — `public/.htaccess`: cabeceras de seguridad, caché y redirecciones http→https y
+  www→sin-www. No probado en servidor real (no hay uno en este modo de preparación).
+- [x] F6.2 — Build estática verificada sobre `develop`: `npm run build`, 7 páginas, sin errores.
+- [x] F6.3 — `DEPLOY.md`: guía paso a paso para Hostinger (Git o subida manual) y qué hacer con
+  el dominio en AI Builder, con un punto sin confirmar marcado explícitamente para soporte de
+  Hostinger. Nada ejecutado sobre la cuenta real.
+- [x] F6.4 — Lista de verificación previa a publicar en `DEPLOY.md`, separando lo ya verificado
+  en FASE 7 de lo que solo se puede comprobar ya publicado.
+- **No se ha publicado ni tocado el dominio real** (orden explícita del usuario). Ver
+  `specs/despliegue.md`.
 
 ## FASE 7 — Calidad y producción (`modulo/calidad`)
 
@@ -147,6 +156,8 @@ a la FASE 1.
 
 ## Cola de aprobación
 
+- F6 — "[F6] Preparación de despliegue (sin publicar)", (`modulo/despliegue` → `develop`),
+  etiqueta `pendiente-negocio`. Esperando Revisor. No toca el dominio real.
 - F4.14 — "[F4.14] Retira el servicio de tiendas en línea y ajusta proyectos del inicio", PR #1
   (`modulo/seo` → `develop`), etiqueta `aprobado`. Revisor APROBADO, QA PASA. **Aprobada por el
   usuario (2027-01-01) y fusionada en `develop`** (commit `1ca3d90`). QA de integración en
