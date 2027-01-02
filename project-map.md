@@ -153,11 +153,12 @@ a la FASE 1.
 
 ## Cola de aprobación
 
-- F2.2 — "[F2.2] Correo, GitHub y LinkedIn reales", PR #2 (`modulo/contenido` → `develop`).
-  **Rechazado por el usuario (2027-01-02, msg 519)**: correo placeholder visible (causa real:
-  `dist/` compartido sobrescrito, no un defecto de F2.2) y pidió que GitHub/LinkedIn no vayan en el
-  formulario sino al final de "Proyectos". Corregido (ver F2.2.1); pendiente de nueva corrida de
-  Revisor/QA y de actualizar el PR.
+- F2.2 / F2.2.1 — "[F2.2] Correo, GitHub y LinkedIn reales", PR #2 (`modulo/contenido` →
+  `develop`), etiqueta `pendiente-negocio`. **Rechazado por el usuario (2027-01-02, msg 519)** y
+  corregido (commit `67c6452`): correo placeholder visible (causa real: `dist/` compartido
+  sobrescrito, no un defecto de código) y GitHub/LinkedIn movidos del formulario al final de
+  "Proyectos". Revisor APROBADO, QA PASA (esta vez con medición visual real a 390/1280px en
+  worktree aislado). Esperando nueva decisión del usuario.
 - F4.14 — "[F4.14] Retira el servicio de tiendas en línea y ajusta proyectos del inicio", PR #1
   (`modulo/seo` → `develop`), etiqueta `aprobado`. Revisor APROBADO, QA PASA. **Aprobada por el
   usuario (2027-01-01) y fusionada en `develop`** (commit `1ca3d90`). QA de integración en
