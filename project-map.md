@@ -156,8 +156,9 @@ a la FASE 1.
 
 ## Cola de aprobación
 
-- F6 — "[F6] Preparación de despliegue (sin publicar)", (`modulo/despliegue` → `develop`),
-  etiqueta `pendiente-negocio`. Esperando Revisor. No toca el dominio real.
+- F6 — "[F6] Preparación de despliegue (sin publicar)", PR #5 (`modulo/despliegue` → `develop`),
+  etiqueta `pendiente-negocio`. Revisor APROBADO (sin QA: config declarativa sin lógica, sin
+  servidor real para probarla). Esperando decisión del usuario. No toca el dominio real.
 - F4.14 — "[F4.14] Retira el servicio de tiendas en línea y ajusta proyectos del inicio", PR #1
   (`modulo/seo` → `develop`), etiqueta `aprobado`. Revisor APROBADO, QA PASA. **Aprobada por el
   usuario (2027-01-01) y fusionada en `develop`** (commit `1ca3d90`). QA de integración en
