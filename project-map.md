@@ -145,6 +145,12 @@ a la FASE 1.
 
 - [ ] No iniciada.
 
+## Cola de aprobación
+
+- F4.14 — "[F4.14] Retira el servicio de tiendas en línea y ajusta proyectos del inicio",
+  PR #1 (`modulo/seo` → `develop`), etiqueta `pendiente-negocio`. Revisor APROBADO, QA PASA.
+  Esperando decisión del usuario (2027-01-01).
+
 ## Pendientes del usuario
 
 - Correo de contacto real (reemplaza el marcador `TU_CORREO@DOMINIO.COM` en `src/data/site.ts`).

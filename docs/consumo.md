@@ -1,0 +1,5 @@
+# Consumo de Revisor y QA por tarea
+
+Fecha | Tarea | Revisor (veces, resultado) | QA (veces, resultado) | Defectos encontrados
+---|---|---|---|---
+2027-01-01 | F4.14 — Retiro de tiendas en línea y reescritura de proyectos (modulo/seo) | 1, APROBADO | 1, PASA | Revisor: 1 menor ("millones de registros" vs. "millones de filas" en hechos-verificados.md, no bloqueante). QA: ninguno.
